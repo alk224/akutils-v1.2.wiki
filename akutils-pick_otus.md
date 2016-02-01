@@ -19,7 +19,7 @@ file will override any global settings.
 This example will attempt to process data residing in the current directory
 through a complete qiime workflow.  If certain conventions are met, the workflow
 will skip all steps that have already been processed.  If it crashes and then
-you restart it, it won't try to reprocess the steps that are already completed.  
+you restart it, it won't try to reprocess the steps that are already completed.
 
 **Order of processing attempts:**  
 Checks for <input folder>/split_libraries/seqs.fna.  If present, moves forward
@@ -73,7 +73,7 @@ picking directory.  For example:
 
     swarm_otus_d1/OTU_tables_blast/  
 
-be 5 different OTU tables per OTU table directory:
+5 different OTU tables will be produced per OTU table directory:
 
  1) raw_otu_table.biom - unfiltered table  
  2) mc2_table.biom - singletons removed by table  
