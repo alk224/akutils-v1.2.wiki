@@ -12,5 +12,6 @@
 [akutils strip_primers](https://github.com/alk224/akutils-v1.2/wiki/akutils-strip_primers)  
 [akutils test](https://github.com/alk224/akutils-v1.2/wiki/akutils-test)  
 [akutils test_result](https://github.com/alk224/akutils-v1.2/wiki/akutils-test_result)  
+[biom-summarize_folder](https://github.com/alk224/akutils-v1.2/wiki/biom-summarize_folder)  
 [biomtotxt.sh](https://github.com/alk224/akutils-v1.2/wiki/biomtotxt.sh)  
 [txttobiom.sh](https://github.com/alk224/akutils-v1.2/wiki/txttobiom.sh)  
