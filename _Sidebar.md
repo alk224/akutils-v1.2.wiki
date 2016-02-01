@@ -1,3 +1,4 @@
+**Script wiki pages:**  
 [akutils](https://github.com/alk224/akutils-v1.2/wiki/akutils)  
 [akutils align_and_tree](https://github.com/alk224/akutils-v1.2/wiki/akutils-align_and_tree)  
 [akutils check](https://github.com/alk224/akutils-v1.2/wiki/akutils-check)  
@@ -21,4 +22,5 @@
 [txttobiom.sh](https://github.com/alk224/akutils-v1.2/wiki/txttobiom.sh)  
 [unwrap_fasta.sh](https://github.com/alk224/akutils-v1.2/wiki/unwrap_fasta.sh)  
 
-**[akutils TUTORIAL PAGE]()**
+**Tutorial page:**  
+[akutils tutorial]()
