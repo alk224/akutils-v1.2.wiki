@@ -1,4 +1,4 @@
-### biom-summarize_folder - one command to summarize an entire folder of biom tables.
+### biom-summarize_folder.sh - one command to summarize an entire folder of biom tables.
 
 **Usage:**  
 
