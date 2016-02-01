@@ -5,5 +5,6 @@
 [akutils format_database](https://github.com/alk224/akutils-v1.2/wiki/akutils-format_database)  
 [akutils strip_primers](https://github.com/alk224/akutils-v1.2/wiki/akutils-strip_primers)  
 [akutils phix_filtering](https://github.com/alk224/akutils-v1.2/wiki/akutils-phix_filtering)  
+[akutils join_paired_reads](https://github.com/alk224/akutils-v1.2/wiki/akutils-join_paired_reads)  
 [biomtotxt.sh](https://github.com/alk224/akutils-v1.2/wiki/biomtotxt.sh)  
 [txttobiom.sh](https://github.com/alk224/akutils-v1.2/wiki/txttobiom.sh)  
