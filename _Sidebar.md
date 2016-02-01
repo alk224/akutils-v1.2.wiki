@@ -16,4 +16,5 @@
 [biomtotxt.sh](https://github.com/alk224/akutils-v1.2/wiki/biomtotxt.sh)  
 [concatenate_fastqs.sh](https://github.com/alk224/akutils-v1.2/wiki/concatenate_fastqs.sh)  
 [ITSx_parallel.sh](https://github.com/alk224/akutils-v1.2/wiki/ITSx_parallel.sh)  
+[mapcats.sh](https://github.com/alk224/akutils-v1.2/wiki/mapcats.sh)  
 [txttobiom.sh](https://github.com/alk224/akutils-v1.2/wiki/txttobiom.sh)  
