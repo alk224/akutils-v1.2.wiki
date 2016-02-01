@@ -1,4 +1,4 @@
-mapcats.sh - list metadata categories from a QIIME-formatted mapping file
+### mapcats.sh - list metadata categories from a QIIME-formatted mapping file
 
 **Usage:**  
 
