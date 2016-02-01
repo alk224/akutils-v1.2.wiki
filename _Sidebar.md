@@ -1,6 +1,7 @@
 [akutils](https://github.com/alk224/akutils-v1.2/wiki/akutils)  
 [akutils align_and_tree](https://github.com/alk224/akutils-v1.2/wiki/akutils-align_and_tree)  
 [akutils check](https://github.com/alk224/akutils-v1.2/wiki/akutils-check)  
+[akutils check_result](https://github.com/alk224/akutils-v1.2/wiki/akutils-check_result)  
 [akutils configure](https://github.com/alk224/akutils-v1.2/wiki/akutils-configure)  
 [akutils core diversity](https://github.com/alk224/akutils-v1.2/wiki/akutils-core_diversity)  
 [akutils format_database](https://github.com/alk224/akutils-v1.2/wiki/akutils-format_database)  
