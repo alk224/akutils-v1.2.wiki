@@ -56,3 +56,7 @@ any global settings.
 Run pick OTUs workflow in 16S mode:
 
     akutils pick_otus 16S
+
+Run akutils configuration utility:
+
+    akutils configure
