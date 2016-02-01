@@ -10,5 +10,6 @@
 [akutils pick_otus](https://github.com/alk224/akutils-v1.2/wiki/akutils-pick_otus)  
 [akutils print_config](https://github.com/alk224/akutils-v1.2/wiki/akutils-print_config)  
 [akutils strip_primers](https://github.com/alk224/akutils-v1.2/wiki/akutils-strip_primers)  
+[akutils test](https://github.com/alk224/akutils-v1.2/wiki/akutils-test)  
 [biomtotxt.sh](https://github.com/alk224/akutils-v1.2/wiki/biomtotxt.sh)  
 [txttobiom.sh](https://github.com/alk224/akutils-v1.2/wiki/txttobiom.sh)  
