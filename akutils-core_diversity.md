@@ -30,9 +30,9 @@ Your QIIME-formatted metadata mapping file.
 
 **Comma-separated categories:**  
 
-A list of categories from your mapping file. A single comma is allowed between  
+A list of categories from your mapping file. A single comma is allowed between
 each category (no spaces). akutils will attempt to validate supplied categories
-against your supplied mapping file. To list available metadata categories, run:  
+against your supplied mapping file. To list available metadata categories, run:
 
     mapcats.sh <mapping_file>	
 
