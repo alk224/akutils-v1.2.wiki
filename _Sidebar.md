@@ -21,4 +21,4 @@
 [txttobiom.sh](https://github.com/alk224/akutils-v1.2/wiki/txttobiom.sh)  
 [unwrap_fasta.sh](https://github.com/alk224/akutils-v1.2/wiki/unwrap_fasta.sh)  
 
-**[TUTORIAL PAGE]()**
+**[akutils TUTORIAL PAGE]()**
