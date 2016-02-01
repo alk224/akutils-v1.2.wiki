@@ -2,5 +2,6 @@
 [akutils pick_otus](https://github.com/alk224/akutils-v1.2/wiki/akutils-pick_otus)  
 [akutils align_and_tree](https://github.com/alk224/akutils-v1.2/wiki/akutils-align_and_tree)  
 [akutils core diversity](https://github.com/alk224/akutils-v1.2/wiki/akutils-core_diversity)  
+[akutils format_database](https://github.com/alk224/akutils-v1.2/wiki/akutils-format_database)  
 [biomtotxt.sh](https://github.com/alk224/akutils-v1.2/wiki/biomtotxt.sh)  
 [txttobiom.sh](https://github.com/alk224/akutils-v1.2/wiki/txttobiom.sh)  
