@@ -3,6 +3,7 @@
 [akutils align_and_tree](https://github.com/alk224/akutils-v1.2/wiki/akutils-align_and_tree)  
 [akutils core diversity](https://github.com/alk224/akutils-v1.2/wiki/akutils-core_diversity)  
 [akutils format_database](https://github.com/alk224/akutils-v1.2/wiki/akutils-format_database)  
-[akutils strip_primers](https://github.com/alk224/akutils-v1.2/wiki/akutils-strip_primers)
+[akutils strip_primers](https://github.com/alk224/akutils-v1.2/wiki/akutils-strip_primers)  
+[akutils phix_filtering](https://github.com/alk224/akutils-v1.2/wiki/akutils-phix_filtering)  
 [biomtotxt.sh](https://github.com/alk224/akutils-v1.2/wiki/biomtotxt.sh)  
 [txttobiom.sh](https://github.com/alk224/akutils-v1.2/wiki/txttobiom.sh)  
