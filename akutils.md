@@ -42,7 +42,7 @@ commands and most options.
 
 **More help:**  
 
-    help                      -- detailed help page  
+    help                      -- this detailed help page  
     tutorial                  -- text-based tutorial  
     akutils [command] help    -- command-specific help  
 
