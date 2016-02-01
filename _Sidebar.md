@@ -19,3 +19,4 @@
 [mapcats.sh](https://github.com/alk224/akutils-v1.2/wiki/mapcats.sh)  
 [slurm_builder.sh](https://github.com/alk224/akutils-v1.2/wiki/slurm_builder.sh)  
 [txttobiom.sh](https://github.com/alk224/akutils-v1.2/wiki/txttobiom.sh)  
+[unwrap_fasta.sh](https://github.com/alk224/akutils-v1.2/wiki/unwrap_fasta.sh)  
