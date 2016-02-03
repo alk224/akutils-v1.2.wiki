@@ -24,4 +24,4 @@
 [unwrap_fasta.sh](https://github.com/alk224/akutils-v1.2/wiki/unwrap_fasta.sh)  
 
 **Tutorial page:**  
-[akutils tutorial]()
+[akutils tutorial](https://github.com/alk224/akutils-v1.2/wiki/akutils-tutorial)
