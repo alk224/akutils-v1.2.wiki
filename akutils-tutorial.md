@@ -8,6 +8,13 @@ This tutorial assumes you have this [test data repository](https://github.com/al
  3) You can call command-specific help with -h or --help for all commands.  
  4) Help pages have been migrated to the [akutils wiki](https://github.com/alk224/akutils-v1.2/wiki). All commands are listed in the sidebar.  
 
+**Start by setting up a new config file for akutils.**  
+Enter the following:  
+
+    akutils configure
+
+At the first prompt, type "rebuild". Go ahead and just hit enter all the way through. This will establish your global config file and permit use of akutils commands. You will come back to the config utility a bit later.
+
 **Run the workflow test once before you start the tutorial.**  
 The test data includes a miniaturized version of the Greengenes database (McDonald et al., 2012) and everything is initially compressed. The initial workflow test will unpack all test data.
 
@@ -39,7 +46,7 @@ These reside in the "resources" directory. One is for use with the format_databa
 You can see there are 4 files here. An index file (idx.trim.fastq), two files for paired end reads (r1.trim.fastq, r2.trim.fastq), and a QIIME-formatted mapping file (map.mock.16S.nodils.txt). There is also the database directory (gg_database) and the new directory you made for the primers file (resources). You are now ready to start processing data.
 
 **Format your database for your region of study:**  
-This is not always done, but it is good practice and probably reduces computational requirements while improving accuracy (faster and better!). Werner et al. (2012) showed that even with the very short reads they had at the time there is systematic improvements to results. If you work with the 16S v4 region  (515f-806r) and you use an unmodified greengenes database, ~90% of the sequence you are referencing is non-target. What is happening during this step is that you are providing a file with primers to compare against your database, PrimerProspector (Walters et al., 2011) extracts the region of interest, then some bash magic compiles the result into a usable format. We will not be using a phylogenetic tree at this time.
+This is not always done, but it is good practice and probably reduces computational requirements while improving accuracy (faster and better!). Werner et al. (2012) showed that even with the very short reads they had at the time there is systematic improvements to results and Brandt et al. (2012) showed this provides substantial speed increases due to reduced computational and RAM requirements. If you work with the 16S v4 region  (515f-806r) and you use an unmodified greengenes database, ~90% of the sequence you are referencing is non-target. What is happening during this step is that you are providing a file with primers to compare against your database, PrimerProspector (Walters et al., 2011) extracts the region of interest, then some bash magic compiles the result into a usable format. We will not be using a phylogenetic tree at this time.
 
     cp ./resources/primers_515F-806R.txt ./gg_database/  
     cd ./gg_database/  
@@ -182,6 +189,8 @@ Get ready for a learning experience and good luck. I hope this workflow helps mo
 Altschul SF., Gish W., Miller W., Myers EW., Lipman DJ. (1990). Basic local alignment search tool. Journal of Molecular Biology 215:403–10.
 
 Aronesty E. (2011). ea-utils: Command-line tools for processing biological sequencing data. http://code.google.com/p/ea-utils
+
+Brandt BW., Bonder MJ., Huse SM., Zaura E. (2012). TaxMan: A server to trim rRNA reference databases and inspect taxonomic coverage. Nucleic Acids Research 40:82–87.
 
 Caporaso JG., Kuczynski J., Stombaugh J., Bittinger K., Bushman FD., Costello EK., Fierer N., Peña AG., Goodrich JK., Gordon JI., Huttley GA., Kelley ST., Knights D., Koenig JE., Ley RE., Lozupone CA., McDonald D., Muegge BD., Pirrung M., Reeder J., Sevinsky JR., Turnbaugh PJ., Walters WA., Widmann J., Yatsunenko T., Zaneveld J., Knight R. (2010a). QIIME allows analysis of high-throughput community sequencing data. Nature methods 7:335–6.
 
