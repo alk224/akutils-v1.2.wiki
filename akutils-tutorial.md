@@ -11,9 +11,9 @@ This tutorial assumes you have this [test data repository](https://github.com/al
 **Start by setting up a new config file for akutils.**  
 Enter the following:  
 
-    akutils configure
+    akutils
 
-At the first prompt, type "rebuild". Go ahead and just hit enter all the way through. This will establish your global config file and permit use of akutils commands. You will come back to the config utility a bit later.
+Before any commands can be run, akutils will force you into the config utility. Go ahead and just hit enter all the way through. This will establish your global config file and permit use of akutils commands. You will come back to the config utility a bit later.
 
 **Run the workflow test once before you start the tutorial.**  
 The test data includes a miniaturized version of the Greengenes database (McDonald et al., 2012) and everything is initially compressed. The initial workflow test will unpack all test data.
