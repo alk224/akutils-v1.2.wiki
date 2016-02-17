@@ -18,6 +18,8 @@
 [biomtotxt.sh](https://github.com/alk224/akutils-v1.2/wiki/biomtotxt.sh)  
 [concatenate_fastqs.sh](https://github.com/alk224/akutils-v1.2/wiki/concatenate_fastqs.sh)  
 [convert_table_for_ancomR.sh](https://github.com/alk224/akutils-v1.2/wiki/convert_table_for_ancomR.sh)  
+[fasta_length_histogram.sh](https://github.com/alk224/akutils-v1.2/wiki/fasta_length_histogram.sh)  
+[fastq_length_histogram.sh](https://github.com/alk224/akutils-v1.2/wiki/fastq_length_histogram.sh)  
 [ITSx_parallel.sh](https://github.com/alk224/akutils-v1.2/wiki/ITSx_parallel.sh)  
 [mapcats.sh](https://github.com/alk224/akutils-v1.2/wiki/mapcats.sh)  
 [preprocess_otus_for_ghost-tree.sh](https://github.com/alk224/akutils-v1.2/wiki/preprocess_otus_for_ghost-tree.sh)  
@@ -25,5 +27,8 @@
 [txttobiom.sh](https://github.com/alk224/akutils-v1.2/wiki/txttobiom.sh)  
 [unwrap_fasta.sh](https://github.com/alk224/akutils-v1.2/wiki/unwrap_fasta.sh)  
 
-**Tutorial page:**  
-[akutils tutorial](https://github.com/alk224/akutils-v1.2/wiki/akutils-tutorial)
+**Tutorial pages:**  
+[akutils tutorial](https://github.com/alk224/akutils-v1.2/wiki/akutils-tutorial)  
+
+**akutils wiki home:**  
+[akutils wiki home](https://github.com/alk224/akutils-v1.2/wiki)  
