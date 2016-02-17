@@ -20,6 +20,8 @@
 [convert_table_for_ancomR.sh](https://github.com/alk224/akutils-v1.2/wiki/convert_table_for_ancomR.sh)  
 [fasta_length_histogram.sh](https://github.com/alk224/akutils-v1.2/wiki/fasta_length_histogram.sh)  
 [fastq_length_histogram.sh](https://github.com/alk224/akutils-v1.2/wiki/fastq_length_histogram.sh)  
+[filter_fasta_by_length.sh](https://github.com/alk224/akutils-v1.2/wiki/filter_fasta_by_length.sh)  
+[filter_fastq_by_length.sh](https://github.com/alk224/akutils-v1.2/wiki/filter_fastq_by_length.sh)  
 [ITSx_parallel.sh](https://github.com/alk224/akutils-v1.2/wiki/ITSx_parallel.sh)  
 [mapcats.sh](https://github.com/alk224/akutils-v1.2/wiki/mapcats.sh)  
 [preprocess_otus_for_ghost-tree.sh](https://github.com/alk224/akutils-v1.2/wiki/preprocess_otus_for_ghost-tree.sh)  
