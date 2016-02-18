@@ -55,7 +55,7 @@ Alternatively, you can adjust configurable settings one at a time. If akutils is
     akutils configure Suffix_length 1000  
         (hit enter to accept change)  
 
-**[Pick OTUs with akutils](https://github.com/alk224/akutils-v1.2/wiki/akutils-pick_otus) in ITS mode (chimera checking and ITSx steps):**  
+**[Pick OTUs with akutils](https://github.com/alk224/akutils-v1.2/wiki/akutils-pick_otus) in ITS mode (includes chimera checking and ITSx steps):**  
 
     akutils pick_otus ITS  
 
