@@ -36,3 +36,6 @@
 
 **akutils wiki home:**  
 [akutils wiki home](https://github.com/alk224/akutils-v1.2/wiki)  
+
+**akutils home page:**  
+[akutils home page](http://alk224.github.io/akutils-v1.2/)  
