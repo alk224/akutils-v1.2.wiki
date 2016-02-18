@@ -31,7 +31,7 @@
 
 **Tutorial pages:**  
 [akutils tutorial](https://github.com/alk224/akutils-v1.2/wiki/akutils-tutorial)  
-[ITS analysis]((https://github.com/alk224/akutils-v1.2/wiki/ITS-analysis)  
+[ITS analysis](https://github.com/alk224/akutils-v1.2/wiki/ITS-analysis)  
 
 **akutils wiki home:**  
 [akutils wiki home](https://github.com/alk224/akutils-v1.2/wiki)  
