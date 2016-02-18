@@ -19,6 +19,6 @@ taxonomy file is supplied. If one is supplied, it will rename all of the tree
 tips according to the OTUs in your data.
 
 This script is meant for usage within the akutils framework and assumes certain
-conventions and file structures consistent with akutils.
+conventions and file structures consistent with akutils. It currently is tested only with a taxonomy file produced with BLAST taxonomy assignment.
 
 Make sure to check the log file output upon script completion.
