@@ -3,7 +3,7 @@
 Here you will find information on individual scripts as well as a tutorial for processing your data. Links to akutils wiki pages are found in the sidebar. Other useful links can be found below.
 
 **Using akutils:**  
-Executing any akutils command with no arguments will bring up a usage screen. There are also help screens and this wiki. For a walk-through, try the [tutorial](add.link.here).
+Executing any akutils command with no arguments will bring up a usage screen. There are also help screens and this wiki. For a basic walk-through, try the [tutorial](add.link.here).
 
 **Getting akutils:**  
 See the README file which has detailed documentation: [akutils-v1.2 README](http://alk224.github.io/akutils-v1.2/).
