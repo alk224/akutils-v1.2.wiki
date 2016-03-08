@@ -77,8 +77,8 @@ Reference: $HOME/QIIME_test_data_16S/tutorial/gg_database/515f_806r_composite.fa
 Taxonomy: $HOME/QIIME_test_data_16S/tutorial/gg_database/515f_806r_composite_taxonomy.txt  
 Chimeras: $HOME/QIIME_test_data_16S/tutorial/gg_database/gold.fa  
 Alignment_template: $HOME/QIIME_test_data_16S/tutorial/gg_database/core_set_aligned.fasta.imputed  
-Alignment_lanemask: $HOME/QIIME_test_data_16S/tutorial/gg_database/lanemask_in_1s_and_0s
-CPU_cores: Enter number of processors you wish to use
+Alignment_lanemask: $HOME/QIIME_test_data_16S/tutorial/gg_database/lanemask_in_1s_and_0s  
+CPU_cores: Enter number of processors you wish to use  
 
 Hit enter at the rest of the fields to leave them unchanged.
 
