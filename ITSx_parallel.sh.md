@@ -22,10 +22,11 @@ The example here limits the search to fungal HMMer profiles, searches
 the sequences in a single direction only (saves time if your sequences
 are properly oriented), and preserves the fasta headers.
 
-Requires the following dependencies to run:
- 1) QIIME 1.9.0 (qiime.org)
- 2) HMMer v3+ (http://hmmer.janelia.org/)
- 3) ITSx (http://microbiology.se/software/itsx/)
+Requires the following dependencies to run:  
+ 1) QIIME 1.9.0 (qiime.org)  
+ 2) HMMer v3+ (http://hmmer.janelia.org/)  
+ 3) ITSx (http://microbiology.se/software/itsx/)  
+ 4) fasta-splitter.pl (http://kirill-kryukov.com/study/tools/fasta-splitter/)
 		
 **Citations:**  
 ITSx: http://microbiology.se/software/itsx/
