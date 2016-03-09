@@ -29,7 +29,7 @@ Requires the following dependencies to run:
  4) fasta-splitter.pl (http://kirill-kryukov.com/study/tools/fasta-splitter/)
 		
 **Citations:**  
-ITSx: http://microbiology.se/software/itsx/
+ITSx: http://microbiology.se/software/itsx/  
 Johan Bengtsson-Palme, Vilmar Veldre, Martin Ryberg, Martin Hartmann,
 Sara Branco, Zheng Wang, Anna Godhe, Yann Bertrand, Pierre De Wit,
 Marisol Sanchez, Ingo Ebersberger, Kemal Sanli, Filipe de Souza, Erik
