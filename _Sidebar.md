@@ -26,6 +26,7 @@
 [mapcats.sh](https://github.com/alk224/akutils-v1.2/wiki/mapcats.sh)  
 [preprocess_otus_for_ghost-tree.sh](https://github.com/alk224/akutils-v1.2/wiki/preprocess_otus_for_ghost-tree.sh)  
 [slurm_builder.sh](https://github.com/alk224/akutils-v1.2/wiki/slurm_builder.sh)  
+[synthetic_index.sh](https://github.com/alk224/akutils-v1.2/wiki/synthetic_index.sh)  
 [txttobiom.sh](https://github.com/alk224/akutils-v1.2/wiki/txttobiom.sh)  
 [unwrap_fasta.sh](https://github.com/alk224/akutils-v1.2/wiki/unwrap_fasta.sh)  
 
