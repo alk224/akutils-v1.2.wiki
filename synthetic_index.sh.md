@@ -1,4 +1,4 @@
-### synthetic_index.sh - Make an indexing file from already demultiplexed data  
+### synthetic_index.sh - make an indexing file from already demultiplexed data  
 
 **Usage:**  
 
@@ -18,3 +18,16 @@ Indexes will be built using the index sequences contained in the mapping file (B
 Where possible, this script will utilize multiple processors (not yet functional as of 5/16/16). It will use the value for CPU_cores found in your global or local akutils config file.
 
 This script works ONLY with MiSeq data. Could be easily modified for other data types, but is not intended for anything other than MiSeq output.
+
+**Output files:**  
+
+This script will take multiple demultiplexed input files, named explicitly in the mapping file, add the index sequences you list in your mapping file, and generate familiar read and index files that are fully multiplexed and in phase. If you have only one read per sample or paired end reads, this script should work fine. The outputs will be named thusly:
+
+    synthetic_index_out/read1.fastq
+    synthetic_index_out/read2.fastq
+    synthetic_index_out/index.fastq
+
+
+**Why do this?**  
+
+Some sequencing providers will always provide every sample fully demultiplexed into separate fastq files. QIIME has several scripts for dealing with such data (e.g. multiple_split_libraries_fastq.py), but sometimes they don't work as desired, depending on an individual's preferred workflow. I find this script is easier (though possibly slower) and provides the reliable workflow I have come to be so familiar with. The output of this can be used directly with the QIIME command, split_libraries_fastq.py, or as input for akutils pick_otus.
