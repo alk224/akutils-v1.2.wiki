@@ -30,4 +30,8 @@ This script will take multiple demultiplexed input files, named explicitly in th
 
 **Why do this?**  
 
-Some sequencing providers will always provide every sample fully demultiplexed into separate fastq files. QIIME has several scripts for dealing with such data (e.g. multiple_split_libraries_fastq.py), but sometimes they don't work as desired, depending on an individual's preferred workflow. I find this script is easier (though possibly slower) and provides the reliable workflow I have come to be so familiar with. The output of this can be used directly with the QIIME command, split_libraries_fastq.py, or as input for akutils pick_otus.
+Some sequencing providers will always provide every sample fully demultiplexed into separate fastq files. QIIME has several scripts for dealing with such data (e.g. multiple_split_libraries_fastq.py), but sometimes they don't work as desired, depending on an individual's preferred workflow. I find this script is easier (though possibly slower) and provides the reliable workflow I have come to be so familiar with. The output of this can be used directly with the QIIME command, split_libraries_fastq.py, or as input for akutils pick_otus.  
+
+**Public data**  
+
+Often repositories will require a person submitting fastq data (as an archive for publication) to provide demultiplexed data. If you want to examine data stored in a public repository this way, then this script offers a way to quickly make such data ready for analysis in QIIME via usual workflows.  
