@@ -141,8 +141,8 @@ akutils will automatically find the tree you just made (if "Tree" is set to "AUT
 
 This will output a comma-separated list of all of your mapping file categories:
 
-    Mapping file: map.mock.16S.nodils.txt  
-    Categories: BarcodeSequence,LinkerPrimerSequence,Community,Plate,Well,BarcodeName,Dilution,Column,Rep,Description  
+*Mapping file: map.mock.16S.nodils.txt*  
+*Categories: BarcodeSequence,LinkerPrimerSequence,Community,Plate,Well,BarcodeName,Dilution,Column,Rep,Description*  
 
 The category you care about for this tutorial is "Community." Run the core_diversity command without arguments to view the usage:
 
