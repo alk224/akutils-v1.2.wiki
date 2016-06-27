@@ -39,6 +39,7 @@ commands and most options.
     check-result              -- detailed results of depencency check  
     test                      -- test workflow steps against test data  
     test-result               -- detailed results of workflow tests  
+    update                    -- update your akutils installation  
 
 **More help:**  
 
