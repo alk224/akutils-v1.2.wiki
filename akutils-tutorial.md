@@ -168,6 +168,32 @@ If there are very short reads left over, they may cause problems downstream. In 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial11.png)  
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial12.png)  
 
+Looking at this output, it seems these reads are OK to use as is. Had there been some very short reads (it happens, even reads with just 1 base remaining), you can filter your reads with the [filter_fastq_by_length.sh](https://github.com/alk224/akutils-v1.2/wiki/filter_fastq_by_length.sh) command. Just to go through the exercise, lets filter the data to keep reads only 140-151 bases. That should remove a single sequence which is too short (139bp) in the r1 file. Importantly, the filtering script requires all your fastq files as input and will keep them all in phase to avoid trouble later on.
+
+**Filter by length with filter_fastq_by_length.sh:**  
+
+    filter_fastq_by_length.sh 4 140 151 r1.trim.noprimers.fastq r2.trim.noprimers.fastq idx.trim.noprimers.fastq  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial13.png)  
+
+As you can see from the output, all files had 30,235 sequence starting out, but 30,234 afterward because one sequence was removed from the r1 (first read) file. Success!  
+
+**List the files now present after filtering by length:**  
+
+    ls -l  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial14.png)  
+
+You can see the length-filtered reads have the size-range inserted into the file name.  
+
+
+
+
+
+
+
+
+
 **Remove PhiX contamination from your data:**  
 This might not be strictly necessary, but it can be a shock to realize that your demultiplexed data contains more than your sample data due to systematic issues with Illumina sequencing. PhiX is the control sequence used on Illumina sequencers and must be used in higher quantity with amplicon runs. During index reads, PhiX produces no signal and nearby clusters can generate enough signal to be read at the PhiX positions resulting in such data contamination. Filtering your data by taxonomic content probably is enough to get rid of it, but this script doesn't take too long, ensures it is all gone, and quantifies the amount of contamination in the data. Nelson et al. (2014) took measures to remove PhiX in their optimization of amplicon analysis, and Mukherjee et al. (2015) revealed that failure to do this by numerous investigators resulted in genomic assemblies rife with PhiX contamination, thus erroneous genome sequences. This step uses the utility [Smalt](http://www.sanger.ac.uk/science/tools/smalt-0) to map your data against the [PhiX genome](http://www.ncbi.nlm.nih.gov/nuccore/9626372), quantifies the amount of contamination, and returns to you data that is PhiX-free. For this command, you will use the output from the strip_primers step.
 
