@@ -48,4 +48,14 @@ An integer value. The number of CPU cores to utilize.
 ![core diversity html output](https://github.com/alk224/akutils-v1.2/blob/master/img/akutils_core_div_output.png)  
   
 **Links to run summary data:**  
-![Run summary links](https://github.com/alk224/akutils-v1.2/blob/master/img/run_summary_data.png)
+![Run summary links](https://github.com/alk224/akutils-v1.2/blob/master/img/run_summary_data.png)  
+
+**Summary counts comparing OTUs to taxonomic assignments:**  
+![OTU summary data by taxon](https://github.com/alk224/akutils-v1.2/blob/master/img/summary_data_by_taxon.png)  
+
+**Automatic extraction of representative sequences to fasta files:**  
+![fasta file links with counts](https://github.com/alk224/akutils-v1.2/blob/master/img/fasta_links.png)  
+
+**Automatic alignment of multi-OTU taxon assignments with Mafft:**  
+![mafft links](https://github.com/alk224/akutils-v1.2/blob/master/img/mafft_links.png)  
+![mafft alignment example](https://github.com/alk224/akutils-v1.2/blob/master/img/mafft_aln.png)  
