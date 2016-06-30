@@ -9,6 +9,8 @@
 [akutils join_paired_reads](https://github.com/alk224/akutils-v1.2/wiki/akutils-join_paired_reads)  
 [akutils phix_filtering](https://github.com/alk224/akutils-v1.2/wiki/akutils-phix_filtering)  
 [akutils pick_otus](https://github.com/alk224/akutils-v1.2/wiki/akutils-pick_otus)  
+[akutils primer_file](https://github.com/alk224/akutils-v1.2/wiki/akutils-primer_file)  
+[akutils primer_list](https://github.com/alk224/akutils-v1.2/wiki/akutils-primer_list)  
 [akutils print_config](https://github.com/alk224/akutils-v1.2/wiki/akutils-print_config)  
 [akutils strip_primers](https://github.com/alk224/akutils-v1.2/wiki/akutils-strip_primers)  
 [akutils test](https://github.com/alk224/akutils-v1.2/wiki/akutils-test)  
