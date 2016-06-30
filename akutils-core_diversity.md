@@ -47,4 +47,4 @@ An integer value. The number of CPU cores to utilize.
 **Html front page with collapsible panels:**  
 ![core diversity html output](https://github.com/alk224/akutils-v1.2/blob/master/img/akutils_core_div_output.png)  
 
-
+![Links to run summary data](https://github.com/alk224/akutils-v1.2/blob/master/img/run_summary_data.png)
