@@ -22,12 +22,16 @@ The test data includes a miniaturized version of the Greengenes database (McDona
 
 **Navigate to the test data folder for this tutorial.**  
 
-    cd ~/QIIME_test_data_16S
+    cd ~/QIIME_test_data_16S  
+
+**Create a new directory in this location for the tutorial, called "tutorial":**  
+
+    mkdir tutorial
 
 **Always preserve your raw data.**  
-Don't change the raw data folder. Instead, make a copy to work from (with recursive copy command), naming your working directory "tutorial":
+Don't change the raw data folder. Instead, make a copy to work from (with recursive copy command), within your working directory (tutorial):
 
-    cp -r raw_data/ tutorial  
+    cp -r raw_data/ ./tutorial/  
 
 **Add database files to your working directory:**  
 You will need a reference database for assigning taxonomy (97* files), a chimera reference for chimera removal (gold.fa), a template alignment for pynast alignment (core_set_aligned.fasta.imputed), and a lanemask file to filter a resulting alignment for tree construction (lanemask_in_1s_and_0s). All of these files are in the "gg_database" folder with the rest of the test data.
@@ -39,19 +43,34 @@ You will need a reference database for assigning taxonomy (97* files), a chimera
     cd tutorial/  
     ls -l  
 
-You can see there are 4 files here. An index file (idx.trim.fastq), two files for paired end reads (r1.trim.fastq, r2.trim.fastq), and a QIIME-formatted mapping file (map.mock.16S.nodils.txt). There is also the database directory (gg_database) and the new directory you made for the primers file (resources). You are now ready to start processing data.
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial1.png)  
+
+There are two directories here, indicated with blue text. The raw_data and gg_database directories you just copied in.  
+
+**Now copy the files from the raw_data folder to your working directory, and list the files again:**  
+
+    cp raw_data/* ./  
+    ls -l  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial2.png)  
+
+You can now see the 4 files you just copied (white text) from the raw_data folder in addition to the directories that were already present.. An index file (idx.trim.fastq), two files for paired end reads (r1.trim.fastq, r2.trim.fastq), and a QIIME-formatted mapping file (map.mock.16S.nodils.txt). You are nearly ready to start processing data.
 
 **Format your database for your region of study:**  
 This is not always done, but it is good practice and probably reduces computational requirements while improving accuracy (faster and better!). Werner et al. (2012) showed that even with the very short reads they had at the time there is systematic improvements to results and Brandt et al. (2012) showed this provides substantial speed increases due to reduced computational and RAM requirements. If you work with the 16S v4 region  (515f-806r) and you use an unmodified greengenes database, ~90% of the sequence you are referencing is non-target. What is happening during this step is that you are providing a file with primers to compare against your database, PrimerProspector (Walters et al., 2011) extracts the region of interest, then some bash magic compiles the result into a usable format. We will not be using a phylogenetic tree at this time.
 
-    cp ./resources/primers_515F-806R.txt ./gg_database/  
+**Since this data used 515F/806R primers, copy the file from the resources directory (one directory up) to the gg_database directory:**  
+
+    cp ~/QIIME_test_data_16S/resources/primers_515F-806R.txt ./gg_database/  
     cd ./gg_database/  
 
-Try calling the format_database script with no arguments. For all akutils commands, this will display a concise usage screen.
+**Try calling the format_database script with no arguments. For all akutils commands, this will display a concise usage screen:**  
 
     akutils format_database  
 
-Now issue the command to format the database:
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial3.png)  
+
+**Now issue the command to format the database:**  
 
     akutils format_database 97_rep_set_1000.fasta 97_taxonomy_1000.txt primers_515F-806R.txt 250 ./  
 
