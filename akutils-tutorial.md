@@ -186,18 +186,43 @@ As you can see from the output, all files had 30,235 sequence starting out, but 
 
 You can see the length-filtered reads have the size-range inserted into the file name.  
 
+**Navigate back up to the raw_data directory:**  
 
-
-
-
-
-
-
+    cd ..  
 
 **Remove PhiX contamination from your data:**  
-This might not be strictly necessary, but it can be a shock to realize that your demultiplexed data contains more than your sample data due to systematic issues with Illumina sequencing. PhiX is the control sequence used on Illumina sequencers and must be used in higher quantity with amplicon runs. During index reads, PhiX produces no signal and nearby clusters can generate enough signal to be read at the PhiX positions resulting in such data contamination. Filtering your data by taxonomic content probably is enough to get rid of it, but this script doesn't take too long, ensures it is all gone, and quantifies the amount of contamination in the data. Nelson et al. (2014) took measures to remove PhiX in their optimization of amplicon analysis, and Mukherjee et al. (2015) revealed that failure to do this by numerous investigators resulted in genomic assemblies rife with PhiX contamination, thus erroneous genome sequences. This step uses the utility [Smalt](http://www.sanger.ac.uk/science/tools/smalt-0) to map your data against the [PhiX genome](http://www.ncbi.nlm.nih.gov/nuccore/9626372), quantifies the amount of contamination, and returns to you data that is PhiX-free. For this command, you will use the output from the strip_primers step.
+This might not be strictly necessary, but it can be a shock to realize that your demultiplexed data contains more than your sample data due to systematic issues with Illumina sequencing. PhiX is the control sequence used on Illumina sequencers and must be used in higher quantity with amplicon runs. During index reads, PhiX produces no signal and nearby clusters can generate enough signal to be read at the PhiX positions resulting in such data contamination. Filtering your data by taxonomic content probably is enough to get rid of it, but this script doesn't take too long, ensures it is all gone, and quantifies the amount of contamination in the data. Nelson et al. (2014) took measures to remove PhiX in their optimization of amplicon analysis, and Mukherjee et al. (2015) revealed that failure to do this by numerous investigators resulted in genomic assemblies rife with PhiX contamination, thus erroneous genome sequences. This step uses the utility [Smalt](http://www.sanger.ac.uk/science/tools/smalt-0) to map your data against the [PhiX genome](http://www.ncbi.nlm.nih.gov/nuccore/9626372), quantifies the amount of contamination, and returns to you data that is PhiX-free. For this command, you will use the length-filtered output from the strip_primers step.  
 
-    akutils phix_filtering phix_filtered map.mock.16S.nodils.txt strip_primers_out/idx.noprimers.fastq strip_primers_out/r1.noprimers.fastq strip_primers_out/r2.noprimers.fastq
+**Call the phix_filtering command with no arguments to bring up usage:**  
+
+    akutils phix_filtering  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial15.png)  
+
+This step requires a mapping file because you want to know about the PhiX that actually demultiplexes with your data. You care nothing for the PhiX that has no index assignment. To do this, demultiplexing is carried out with fastq-multx from ea-utils (Aronesty, 2011). You can adjust the "Multx_errors" option in your akutils configuration file if you feel that errors in your indexes are preventing all your data from demultiplexing. Generally this isn't an issue with Illumina sequencing, though it was a complication of 454 sequencing. Every now and then bad cycles during index sequencing can make it useful to adjust this setting. This data will work just fine without adjusting Multx_errors.  
+
+You may also notice this script accepts just a single index sequence. If you have dual-indexed data, you can use the [concatenate_fastqs.sh](https://github.com/alk224/akutils-v1.2/wiki/concatenate_fastqs.sh) script to link your dual indexes into a single index file. The tutorial data has only one index, so that step is not necessary right now.  
+
+Finally, this script performs the mapping of your data against the PhiX genome with [Smalt](ftp://ftp.sanger.ac.uk/pub/resources/software/smalt/smalt-manual-0.7.4.pdf), and does so in parallel. You can make better use of the paralellization with the "CPU_cores" option in your akutils configuration file. Adjust this value to utilize most (or even all) available processors on your system. Exceeding this value will not provide an additional performance benefit.  
+
+**Perform phix removal, calling the length-filtered data and creating a new directory in the raw_data folder called "phix_filtered":**  
+
+    akutils phix_filtering phix_filtered map.mock.16S.nodils.txt strip_primers_out/idx.trim.noprimers.140-151.fastq strip_primers_out/r1.trim.noprimers.140-151.fastq strip_primers_out/r2.trim.noprimers.140-151.fastq  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial16.png)  
+
+From the output you can see that 1 index error is allowed as per your configuration file, 30234 read pairs were processed, and 600 of them were PhiX which is ~2%. Those reads were removed and filtered output can be found in the output directory.
+
+**List contents of phix_filtered directory:**  
+
+    ls -l phix_filtered/  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial17.png)  
+
+
+
+
+
 
 **Join paired reads:**  
 Combine your paired end reads prior to processing. This has the effect of correcting low-quality base calls (Schirmer et al., 2015), and provides more sequence per taxon which yields a more accurate result. If investigating length-polymorphic regions such as fungal ITS, perform this step with caution if using QIIME. [See this forum post for more information as it relates to fungal ITS analysis](https://groups.google.com/forum/#!searchin/qiime-forum/min$20per$20read$20fraction/qiime-forum/C0T8qxSlLzI/I-fXplxDhqYJ). A viable workaround for this issue is to trim all joined reads uniformly, but this should be done carefully to avoid incurring taxonomic bias. For this command you will use the output from the phix_filtering step. This command uses fastq-join from ea-utils (Aronesty, 2011) and fastx toolkit to provide the final output. The length of this index sequences is 12 bases, and the choice of -m 30 (min overlap 30 bases) and -p 30 (max mismatch 30%) are based on extensive testing in our lab. You might need to adjust these settings based on the quality of your data (trial and error).
