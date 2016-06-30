@@ -47,14 +47,18 @@ You will need a reference database for assigning taxonomy (97* files), a chimera
 
 There are two directories here, indicated with blue text. The raw_data and gg_database directories you just copied in.  
 
-**Now copy the files from the raw_data folder to your working directory, and list the files again:**  
+**Navigate into the raw_data folder, and list the files again:**  
 
-    cp raw_data/* ./  
+    cd raw_data/  
     ls -l  
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial2.png)  
 
-You can now see the 4 files you just copied (white text) from the raw_data folder in addition to the directories that were already present.. An index file (idx.trim.fastq), two files for paired end reads (r1.trim.fastq, r2.trim.fastq), and a QIIME-formatted mapping file (map.mock.16S.nodils.txt). You are nearly ready to start processing data.
+You can now see the 4 files (white text) in the raw_data folder. An index file (idx.trim.fastq), two files for paired end reads (r1.trim.fastq, r2.trim.fastq), and a QIIME-formatted mapping file (map.mock.16S.nodils.txt).  
+
+**Navigate back up to the tutorial directory:**  
+
+    cd ..  
 
 **Format your database for your region of study:**  
 This is not always done, but it is good practice and probably reduces computational requirements while improving accuracy (faster and better!). Werner et al. (2012) showed that even with the very short reads they had at the time there is systematic improvements to results and Brandt et al. (2012) showed this provides substantial speed increases due to reduced computational and RAM requirements. If you work with the 16S v4 region  (515f-806r) and you use an unmodified greengenes database, ~90% of the sequence you are referencing is non-target. What is happening during this step is that you are providing a file with primers to compare against your database, PrimerProspector (Walters et al., 2011) extracts the region of interest, then some bash magic compiles the result into a usable format. We will not be using a phylogenetic tree at this time.
@@ -78,7 +82,7 @@ This will take the reference fasta, "97_rep_set_1000.fasta" and associated taxon
 
 The output message says there are several databases containing either in silico amplicons, forward reads, reverse reads, or a combination of all three (composite). I typically use the composite result since some databases (e.g. UNITE) may not have enough sequence to generate a reasonable number of in silico amplicons. By combining amplicon and read data, you will have a more complete database.
 
-**Change directory back up to the tutorial directory:**  
+**Navigate back up to the tutorial directory:**  
 
     cd ..  
 
@@ -88,25 +92,42 @@ Run the akutils configuration utility. It is interactive, so will ask explicitly
     akutils configure
 
 Fields to change (change $HOME to actual path on your system):  
-Reference: $HOME/QIIME_test_data_16S/tutorial/gg_database/515f_806r_composite.fasta  
-Taxonomy: $HOME/QIIME_test_data_16S/tutorial/gg_database/515f_806r_composite_taxonomy.txt  
-Chimeras: $HOME/QIIME_test_data_16S/tutorial/gg_database/gold.fa  
-Alignment_template: $HOME/QIIME_test_data_16S/tutorial/gg_database/core_set_aligned.fasta.imputed  
-Alignment_lanemask: $HOME/QIIME_test_data_16S/tutorial/gg_database/lanemask_in_1s_and_0s  
-CPU_cores: Enter number of processors you wish to use  
+
+    Reference: $HOME/QIIME_test_data_16S/tutorial/gg_database/515f_806r_composite.fasta  
+    Taxonomy: $HOME/QIIME_test_data_16S/tutorial/gg_database/515f_806r_composite_taxonomy.txt  
+    Chimeras: $HOME/QIIME_test_data_16S/tutorial/gg_database/gold.fa  
+    Alignment_template: $HOME/QIIME_test_data_16S/tutorial/gg_database/core_set_aligned.fasta.imputed  
+    Alignment_lanemask: $HOME/QIIME_test_data_16S/tutorial/gg_database/lanemask_in_1s_and_0s  
+    CPU_cores: Enter number of processors you wish to use  
 
 Hit enter at the rest of the fields to leave them unchanged.
 
-You can check the contents of a config file by running:
+**Check the contents of your config file by running:**  
 
-    akutils print_config
+    akutils print_config  
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial4.png)  
 
-If there is a local akutils config file present, this command will read that file. Otherwise, it reads the global settings.
+If there is a local akutils config file present, this command will read that file. Otherwise, it reads the global settings.  
 
 **Remove primer sequences from your data BEFORE analysis:**  
-Again, not always done, but good practice. The test data are from 2x150 MiSeq data, so don't actually have residual primers. If using a longer read mode with shorter products, you might sequence through the primer at the 3' end. This is synthetic sequence you shouldn't use in any comparison since it could be the result of a mismatch. Even worse, index and flowcell sequences are right behind it which could create spurious clustering as you pick OTUs. This script uses fastq-mcf from ea-utils (Aronesty, 2011) to remove primer sequences, some bash magic to keep things in phase, and [fastx toolkit](http://hannonlab.cshl.edu/fastx_toolkit/index.html) to provide the final output.
+Again, not always done, but good practice. The test data are from 2x150 MiSeq data, so don't actually have residual primers. If using a longer read mode with shorter products, you might sequence through the primer at the 3' end. This is synthetic sequence you shouldn't use in any comparison since it could be the result of a mismatch. Even worse, index and flowcell sequences are right behind it which could create spurious clustering as you pick OTUs.
+
+**Generate a primer_file.txt file with the akutils primer_file interactive tool:**  
+
+    akutils primer_file  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial5.png)  
+
+Select "add" (as above) and enter 515F (as below) to add this primer to your file.  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial6.png)  
+
+Repeat the primer_file utility, adding 806R the second time, resulting in the following output:  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial7.png)  
+
+This script uses [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html) to remove primer sequences, some bash magic to keep things in phase, and [filter_fasta.py](http://qiime.org/scripts/filter_fasta.html) to provide the final output.
 
     akutils strip_primers resources/primers.16S.ITS.fa r1.trim.fastq r2.trim.fastq idx.trim.fastq  
 
