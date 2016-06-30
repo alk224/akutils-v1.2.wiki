@@ -18,6 +18,8 @@ Before any commands can be run, akutils will force you into the config utility. 
 **Run the workflow test once before you start the tutorial.**  
 The test data includes a miniaturized version of the Greengenes database (McDonald et al., 2012) and everything is initially compressed. The initial workflow test will unpack all test data.
 
+    akutils test
+
 **Navigate to the test data folder for this tutorial.**  
 
     cd ~/QIIME_test_data_16S
@@ -30,13 +32,7 @@ Don't change the raw data folder. Instead, make a copy to work from (with recurs
 **Add database files to your working directory:**  
 You will need a reference database for assigning taxonomy (97* files), a chimera reference for chimera removal (gold.fa), a template alignment for pynast alignment (core_set_aligned.fasta.imputed), and a lanemask file to filter a resulting alignment for tree construction (lanemask_in_1s_and_0s). All of these files are in the "gg_database" folder with the rest of the test data.
 
-    cp -r gg_database/ ./tutorial/
-
-**Add primer sequence files to your working directory:**  
-These reside in the "resources" directory. One is for use with the format_database command, and the other for strip_primers. First make a new directory in your working directory and then copy the primer files to that new directory.
-
-    mkdir ./tutorial/resources
-    cp ./resources/primers* ./tutorial/resources/
+    cp -r gg_database/ ./tutorial/  
 
 **Navigate into your new tutorial directory and list the files:**  
 
