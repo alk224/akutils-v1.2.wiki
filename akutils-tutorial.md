@@ -63,7 +63,7 @@ You can now see the 4 files (white text) in the raw_data folder. An index file (
 **Format your database for your region of study:**  
 This is not always done, but it is good practice and probably reduces computational requirements while improving accuracy (faster and better!). Werner et al. (2012) showed that even with the very short reads they had at the time there is systematic improvements to results and Brandt et al. (2012) showed this provides substantial speed increases due to reduced computational and RAM requirements. If you work with the 16S v4 region  (515f-806r) and you use an unmodified greengenes database, ~90% of the sequence you are referencing is non-target. What is happening during this step is that you are providing a file with primers to compare against your database, PrimerProspector (Walters et al., 2011) extracts the region of interest, then some bash magic compiles the result into a usable format. We will not be using a phylogenetic tree at this time.
 
-**Since this data used 515F/806R primers, copy the file from the resources directory (one directory up) to the gg_database directory:**  
+**Since this data used 515F/806R primers, copy the file from the resources directory (one directory up) to the gg_database directory, then move into the gg_database directory:**  
 
     cp ~/QIIME_test_data_16S/resources/primers_515F-806R.txt ./gg_database/  
     cd ./gg_database/  
@@ -108,10 +108,14 @@ Hit enter at the rest of the fields to leave them unchanged.
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial4.png)  
 
-If there is a local akutils config file present, this command will read that file. Otherwise, it reads the global settings.  
+If there is a local akutils config file present, this command will read that file. Otherwise, it reads the global settings. You should also set a "global" file, but don't point it to the test data files as these are purposefully incomplete.  
 
 **Remove primer sequences from your data BEFORE analysis:**  
-Again, not always done, but good practice. The test data are from 2x150 MiSeq data, so don't actually have residual primers. If using a longer read mode with shorter products, you might sequence through the primer at the 3' end. This is synthetic sequence you shouldn't use in any comparison since it could be the result of a mismatch. Even worse, index and flowcell sequences are right behind it which could create spurious clustering as you pick OTUs.
+Again, not always done, but good practice. The test data are from 2x150 MiSeq data, so shouldn't actually have residual primers. If using a longer read mode with shorter products, you might sequence through the primer at the 3' end. This is synthetic sequence you shouldn't use in any comparison since it could be the result of a mismatch. Even worse, index and flowcell sequences are right behind it which could create spurious clustering as you pick OTUs.
+
+**Navigate into the raw_data directory:**  
+
+    cd raw_data  
 
 **Generate a primer_file.txt file with the akutils primer_file interactive tool:**  
 
@@ -127,9 +131,42 @@ Repeat the primer_file utility, adding 806R the second time, resulting in the fo
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial7.png)  
 
-This script uses [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html) to remove primer sequences, some bash magic to keep things in phase, and [filter_fasta.py](http://qiime.org/scripts/filter_fasta.html) to provide the final output.
+**Run the akutils strip_primers command without argument to bring up usage:**  
 
-    akutils strip_primers resources/primers.16S.ITS.fa r1.trim.fastq r2.trim.fastq idx.trim.fastq  
+    akutils strip_primers  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial8.png)  
+
+**Now run the command. You have one index file, so mode is "1":**  
+
+    akutils strip_primers 1 r1.trim.fastq r2.trim.fastq idx.trim.fastq  
+
+This command will have produced a new subdirectory called "strip_primers_out." Looking into this directory, you can see your files with "noprimers" added to the file names, and a log with details on primer removal.
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial9.png)  
+
+You should always check the log files if you have any doubts or questions during your data processing. If you inspect this log, you will find that primers were actually detected and removed! Why might this be? PCR and sequencing can create artifacts which can yield primers in the wrong positions (PCR artifacts, chimeric sequences). Before moving forward, let's check these files out to make sure they don't need more attention.
+
+**Navigate into the strip_primers_out directory:**  
+
+    cd strip_primers_out/  
+
+**Generate length histograms of the read files:**  
+
+    fastq_length_histogram.sh r1.trim.noprimers.fastq  
+    fastq_length_histogram.sh r2.trim.noprimers.fastq  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial10.png)  
+
+If there are very short reads left over, they may cause problems downstream. In this case, you probably want to discard anything shorter than 130 bases given the settings we will impose during read joining.
+
+**Use the "cat" command to view the histogram files:**  
+
+    cat histogram.r1.trim.noprimers.fastq.txt  
+    cat histogram.r2.trim.noprimers.fastq.txt  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial11.png)  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial12.png)  
 
 **Remove PhiX contamination from your data:**  
 This might not be strictly necessary, but it can be a shock to realize that your demultiplexed data contains more than your sample data due to systematic issues with Illumina sequencing. PhiX is the control sequence used on Illumina sequencers and must be used in higher quantity with amplicon runs. During index reads, PhiX produces no signal and nearby clusters can generate enough signal to be read at the PhiX positions resulting in such data contamination. Filtering your data by taxonomic content probably is enough to get rid of it, but this script doesn't take too long, ensures it is all gone, and quantifies the amount of contamination in the data. Nelson et al. (2014) took measures to remove PhiX in their optimization of amplicon analysis, and Mukherjee et al. (2015) revealed that failure to do this by numerous investigators resulted in genomic assemblies rife with PhiX contamination, thus erroneous genome sequences. This step uses the utility [Smalt](http://www.sanger.ac.uk/science/tools/smalt-0) to map your data against the [PhiX genome](http://www.ncbi.nlm.nih.gov/nuccore/9626372), quantifies the amount of contamination, and returns to you data that is PhiX-free. For this command, you will use the output from the strip_primers step.
