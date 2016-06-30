@@ -40,6 +40,8 @@ against your supplied mapping file. To list available metadata categories, run:
 
 An integer value. The number of CPU cores to utilize.  
 
+***
+
 ## Example output  
 
 **html front page with collapsible panels:**  
