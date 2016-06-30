@@ -58,4 +58,27 @@ An integer value. The number of CPU cores to utilize.
 
 **Automatic alignment of multi-OTU taxon assignments with Mafft:**  
 ![mafft links](https://github.com/alk224/akutils-v1.2/blob/master/img/mafft_links.png)  
+
+**Mafft alignment example:**  
 ![mafft alignment example](https://github.com/alk224/akutils-v1.2/blob/master/img/mafft_aln.png)  
+
+**Taxonomic plots by category:**  
+![taxonomic plots by category](https://github.com/alk224/akutils-v1.2/blob/master/img/taxa_plots_by_cat.png)  
+
+**Beta diversity output includes stats, 2D/3D PCoA, 3D NMDS, and boxplots:**  
+![beta diversity output](https://github.com/alk224/akutils-v1.2/blob/master/img/beta_div_output.png)  
+
+**Group significance analysis at OTU level and different taxonomic levels:**  
+![group significance output](https://github.com/alk224/akutils-v1.2/blob/master/img/group_significance.png)  
+
+**Alpha diversity output includes stats and plots for each category:**  
+![alpha diversity output](https://github.com/alk224/akutils-v1.2/blob/master/img/alpha_diversity.png)  
+
+**Additional automatic output via Phyloseq (trees, network):**  
+![phyloseq output](https://github.com/alk224/akutils-v1.2/blob/master/img/phyloseq_panel.png)  
+
+**Example tree output using Phyloseq and R graphics:**  
+![phyloseq tree](https://github.com/alk224/akutils-v1.2/blob/master/img/phylum_tree.png)  
+
+**Example network output using Phyloseq and R graphics:**  
+![phyloseq network](https://github.com/alk224/akutils-v1.2/blob/master/img/network.png)  
