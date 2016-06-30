@@ -78,7 +78,7 @@ This will take the reference fasta, "97_rep_set_1000.fasta" and associated taxon
 
 The output message says there are several databases containing either in silico amplicons, forward reads, reverse reads, or a combination of all three (composite). I typically use the composite result since some databases (e.g. UNITE) may not have enough sequence to generate a reasonable number of in silico amplicons. By combining amplicon and read data, you will have a more complete database.
 
-Change directory back up to the tutorial directory:
+**Change directory back up to the tutorial directory:**  
 
     cd ..  
 
@@ -100,6 +100,8 @@ Hit enter at the rest of the fields to leave them unchanged.
 You can check the contents of a config file by running:
 
     akutils print_config
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial4.png)  
 
 If there is a local akutils config file present, this command will read that file. Otherwise, it reads the global settings.
 
