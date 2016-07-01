@@ -29,3 +29,9 @@ See the README file which has detailed documentation: [akutils-v1.2 README](http
 [ea-utils](https://code.google.com/archive/p/ea-utils/)  
 [Veusz open source plotting software](http://home.gna.org/veusz/)  
 [GraphPad QuickCalcs online stats and such](http://graphpad.com/QuickCalcs/)  
+
+**Citing akutils:**  
+
+Andrew Krohn. (2016). akutils-v1.2: Facilitating analyses of microbial communities through QIIME. Zenodo. 10.5281/zenodo.56764
+
+[![DOI](https://zenodo.org/badge/doi/10.5281/zenodo.56764.svg)](http://dx.doi.org/10.5281/zenodo.56764)  
