@@ -264,24 +264,26 @@ This contains a bunch of output including the specific commands issued to genera
 
 This output shows that virtually all of the read pairs merged with a very small standard deviation in join length. Because the 515-806 fragment (16S V4) is not size-polymorphic, this is what you would expect. This result looks great and you can move forward to processing this data finally.
 
-
 **Pick OTUs from the fastq data:**  
-You are ready to pick OTUs. Use the joined output (join_paired_reads_out) for this step. Before you can proceed, a little house cleaning to stay organized and avoid confusing akutils.
+You are ready to pick OTUs. Use the joined output (join_paired_reads_out) for this step. Before you proceed, a little house cleaning is in order to stay organized and avoid confusing akutils.
 
-Move the raw data into a new subdirectory:
+**Navigate up to the "working directory" (tutorial):**  
 
-    mkdir raw_data  
-    mv *.fastq ./raw_data/  
+    cd ..
 
-Now copy the joined output into the working directory:
+**Copy the joined sequence data and sample mapping file into your current location:**  
 
-    cp ./join_paired_reads_out/*.fq ./  
+    cp raw_data/join_paired_reads_out/rd.fq ./  
+    cp raw_data/join_paired_reads_out/idx.fq ./  
+    cp raw_data/map.mock.16S.nodils.txt ./  
 
 Check that you have a read file named "rd.fq" an index file named "idx.fq" a mapping file that starts with "map" and an akutils config file in your working directory:
 
     ls -l  
 
-It's all there?  Good!  Now pick OTUs:  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial23.png)  
+
+It's all there?  Good!  **Now pick OTUs:**  
 
     akutils pick_otus 16S  
 
