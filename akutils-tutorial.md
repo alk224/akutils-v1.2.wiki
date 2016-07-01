@@ -283,20 +283,70 @@ Check that you have a read file named "rd.fq" an index file named "idx.fq" a map
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial23.png)  
 
-It's all there?  Good!  **Now pick OTUs:**  
+It's all there?  Good!  Now you can finally pick OTUs.
+
+**Start by bringing up usage:**  
+
+    akutils pick_otus  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial24.png)  
+
+This command will start with the split_libraries_fastq.py command in QIIME, then filter chimeras with vsearch (Rognes, 2015), then dereplicate your data with the prefix/suffix picker in QIIME. Assuming you left the otu picker and tax assigner on default, it will then pick OTUs with Swarm (Mahé et al., 2014), assign taxonomy with BLAST (Altschul et al., 1990), then provide several filtered output tables. Because you selected 16S mode, chimera checking is enabled, and the final table is filtered to remove OTUs not classified as Bacteria or Archaea. Your output will be in the folder named for the OTU picker and similarity threshold chosen. For more details on configurability, check out the [akutils pick_otus wiki page](https://github.com/alk224/akutils-v1.2/wiki/akutils-pick_otus). If you run with defaults, you output will be in the folder named, "swarm_otus_d1".
+
+**Pick OTUs:**  
 
     akutils pick_otus 16S  
 
-This command will start with the split_libraries_fastq.py command in QIIME, then filter chimeras with vsearch (Rognes, 2015), then dereplicate your data with the prefix/suffix picker in QIIME. Assuming you left the otu picker and tax assigner on default, it will then pick OTUs with Swarm (Mahé et al., 2014), assign taxonomy with BLAST (Altschul et al., 1990), then provide several filtered output tables. Because you selected 16S mode, chimera checking is enabled, and the final table is filtered to remove OTUs not classified as Bacteria or Archaea. Your output will be in the folder named for the OTU picker and similarity threshold chosen. For more details on configurability, check out the [akutils pick_otus wiki page](https://github.com/alk224/akutils-v1.2/wiki/akutils-pick_otus). If you ran with defaults, you output is in the folder named, "swarm_otus_d1".
+This will run for a minute or so and you will see output scroll across your terminal.
+
+**List the contents of your directory when OTU picking is complete:**  
+
+    ls -l  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial25.png)  
+
+You can see a log file which you can inspect with the cat command. This is a longer file, so you might be better off with a command like less instead:
+
+    less less log_pick_otus_20160630_0515PM.txt  
+
+Note the time/date stamp, so again you can't just copy and paste the above command. Less is nicer for scrolling through long files whereas with cat you are scrolling through your terminal which can be frustrating at times. Type "q" to exit less.  
+
+There are also three new directories: split_libraries, prefix100_suffix0, and swarm_otus_d1. split_libraries contains the result of data demultiplexing, prefix100_suffix0 contains the dereplication results, and swarm_otus_d1 contains your OTU picking result. The prefix100_suffix0 directory tells you your data was dereplicated on the first 100 bases of your sequence, and the suffix wasn't used. The swarm_otus_d1 directory tells you that swarm was used at the d1 resolution for OTU picking.
+
+**Assume everything went well, and just look into the swarm_otus_d1 directory:**  
+
+    ls -l swarm_otus_d1/  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial26.png)  
+
+You can see a directory containing taxonomic assignments using blast (blast_taxonomy_assignment), and another containing OTU tables using those assignments (OTU_tables_blast_taxonomy).
+
+**Look deeper into the OTU table directory:**  
+
+    ls -l swarm_otus_d1/OTU_tables_blast_taxonomy/  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial27.png)  
+
+You can see a number of OTU tables (.biom files) and associated summary files (.summary). You can review the summary files with cat or a text editor to see the number of reads per sample, the number of OTUs and other useful things.
+
+**Right now you want to process the 03_table.biom file, so use cat to view the associated summary:**  
+
+    cat swarm_otus_d1/OTU_tables_blast_taxonomy/03_table.summary  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial28.png)  
+
+This tells us there are 15 samples, 8 OTUs, and 11,280 reads across all samples. The lowest count sample has 346 reads, while the highest count is 1108. This is a mock community with a hypothetical table density of 0.6, so I'm pretty happy with 0.608.
 
 **Align your output sequences and make a tree:**  
 Not always necessary, but very helpful for certain applications, especially when sequences in your data may not be among those in your reference. If you have OTUs present that are absent from a supplied phylogeny as tree tips, your downstream analysis may crash. Since you are now amid an akutils workflow, the next step is very easy. Because this is a 16S analysis, the next command will align your sequences with PyNAST (Caporaso et al., 2010b) against your supplied template and lanemask files, then build a phylogeny with Fasttree (Price et al., 2009).
 
     akutils align_and_tree 16S swarm_otus_d1/  
 
-Output from this command can be found in swarm_otus_d1/pynast_alignment/. Look into that directory to be sure that your tree (fasttree_phylogeny.tre) was constructed. If it has a file size greater than zero, this is a good indication of success.
+Output from this command can be found in swarm_otus_d1/pynast_alignment/. Look into that directory to be sure that your tree (fasttree_phylogeny.tre) was constructed. If it has a file size greater than zero, you were probably successful. You can also check the log file, which resides in the working directory (use ls to find it).
 
     ls -l swarm_otus_d1/pynast_alignment/  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial29.png)  
 
 **Run the core diversity workflow to generate plots and statistics:**  
 akutils will automatically find the tree you just made (if "Tree" is set to "AUTO" in the config file -- default) for the purposes of calculating phylogenetic diversity and UniFrac metrics. This command will output most of what you might need for a typical analysis, and is accessible via a user-friendly html-based interface. I have tried to make it contain more of what I like to see as well as be easier to navigate than the stock QIIME output (from core_diversity_analyses.py), though that output was the inspiration for this script. Before you run core_diversity, check your mapping categories with mapcats.sh:
