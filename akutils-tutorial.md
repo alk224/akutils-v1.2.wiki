@@ -219,15 +219,51 @@ From the output you can see that 1 index error is allowed as per your configurat
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial17.png)  
 
-
-
-
-
+The read names have been simplified, but everything is there. Read 1, read 2, your index, and a log file. There is also a directory called "fastq-multx_output" which contains the demultiplexing file used by ea-utils (constructed from your QIIME mapping file) and the demultiplexing log from fastq-multx.
 
 **Join paired reads:**  
-Combine your paired end reads prior to processing. This has the effect of correcting low-quality base calls (Schirmer et al., 2015), and provides more sequence per taxon which yields a more accurate result. If investigating length-polymorphic regions such as fungal ITS, perform this step with caution if using QIIME. [See this forum post for more information as it relates to fungal ITS analysis](https://groups.google.com/forum/#!searchin/qiime-forum/min$20per$20read$20fraction/qiime-forum/C0T8qxSlLzI/I-fXplxDhqYJ). A viable workaround for this issue is to trim all joined reads uniformly, but this should be done carefully to avoid incurring taxonomic bias. For this command you will use the output from the phix_filtering step. This command uses fastq-join from ea-utils (Aronesty, 2011) and fastx toolkit to provide the final output. The length of this index sequences is 12 bases, and the choice of -m 30 (min overlap 30 bases) and -p 30 (max mismatch 30%) are based on extensive testing in our lab. You might need to adjust these settings based on the quality of your data (trial and error).
+Combine your paired end reads prior to processing. This has the effect of correcting low-quality base calls (Schirmer et al., 2015), and provides more sequence per taxon which yields a more accurate result. If investigating length-polymorphic regions such as fungal ITS, perform this step with caution if using QIIME. [See this forum post for more information as it relates to fungal ITS analysis](https://groups.google.com/forum/#!searchin/qiime-forum/min$20per$20read$20fraction/qiime-forum/C0T8qxSlLzI/I-fXplxDhqYJ). A viable workaround for this issue is to trim all joined reads uniformly, but this should be done carefully to avoid incurring taxonomic bias.
+
+For the read joining command you will use the output from the phix_filtering step. This command uses fastq-join from ea-utils (Aronesty, 2011) and fastx toolkit to provide the final output. The length of this index sequences is 12 bases, and the choice of -m 30 (min overlap 30 bases) and -p 30 (max mismatch 30%) are based on extensive testing in our lab. You might need to adjust these settings based on the quality of your data (trial and error).
+
+**Call akutils join_paired_reads with no arguments to bring up usage:**  
+
+    akutils join_paired_reads  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial18.png)  
+
+**Issue the command to join your reads:**  
 
     akutils join_paired_reads phix_filtered/index.phixfiltered.fastq phix_filtered/read1.phixfiltered.fastq phix_filtered/read2.phixfiltered.fastq 12 -m 30 -p 30  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial19.png)  
+
+The output suggests things worked, but you might want to be more sure before moving forward.
+
+**List the directory contents to see the new output directory, "join_paired_reads_out":**  
+
+    ls -l  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial20.png)  
+
+**List the contents of the join_paired_reads_out directory:**  
+
+    ls -l join_paired_reads_out/  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial21.png)  
+
+Your two sequencing files (r1 and r2) have been merged into a single output (rd.fq). The indexes are still separate (idx.fq). There is also a log file with a time/date stamp in the name.
+
+**Cat the log file to read the contents. Your file will not be named as below because you are doing this on a different time and day than I am (so you can't just copy and paste this command):**  
+
+    cat join_paired_reads_out/log_join_paired_reads_20160630_0448PM.txt  
+  
+This contains a bunch of output including the specific commands issued to generate the output, time stamps, and a total runtime. You are interested in the "Fastq-join results" section:  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial22.png)  
+
+This output shows that virtually all of the read pairs merged with a very small standard deviation in join length. Because the 515-806 fragment (16S V4) is not size-polymorphic, this is what you would expect. This result looks great and you can move forward to processing this data finally.
+
 
 **Pick OTUs from the fastq data:**  
 You are ready to pick OTUs. Use the joined output (join_paired_reads_out) for this step. Before you can proceed, a little house cleaning to stay organized and avoid confusing akutils.
