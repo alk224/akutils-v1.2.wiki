@@ -145,7 +145,7 @@ This command will have produced a new subdirectory called "strip_primers_out." L
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial9.png)  
 
-You should always check the log files if you have any doubts or questions during your data processing. If you inspect this log, you will find that primers were actually detected and removed! Why might this be? PCR and sequencing can create artifacts which can yield primers in the wrong positions (PCR artifacts, chimeric sequences). Before moving forward, let's check these files out to make sure they don't need more attention.
+You should always check the log files if you have any doubts or questions during your data processing. If you inspect this log, you will find that primers were actually detected and removed! Why might this be? PCR and sequencing can create artifacts which can yield primers in the wrong positions (PCR artifacts, chimeric sequences). Alternatively, maybe your "Cutadapt_errors" setting in your config file is too relaxed. You could use the config utility to make this more stringent by setting it to a lower value. Before moving forward with this data, let's check these files out to make sure they don't need more attention.
 
 **Navigate into the strip_primers_out directory:**  
 
