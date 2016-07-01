@@ -1,6 +1,6 @@
 ### akutils tutorial  
 
-This tutorial assumes you have this [test data repository](https://github.com/alk224/QIIME_test_data_16S) in place. If you used the [akutils_ubuntu_installer](https://github.com/alk224/akutils_ubuntu_installer), this repository was automatically cloned for you. You will be guided through a typical workflow in QIIME (Caporaso et al., 2010a) using the framework of akutils (Krohn, 2015).
+This tutorial assumes you have this [test data repository](https://github.com/alk224/QIIME_test_data_16S) in place. If you used the [akutils_ubuntu_installer](https://github.com/alk224/akutils_ubuntu_installer), this repository was automatically cloned for you. You will be guided through a typical workflow in QIIME (Caporaso et al., 2010a) using the framework of akutils (Krohn, 2016).
 
 **Use the help pages and tab autocomplete!**  
  1) Type any akutils command with no argument (or the wrong number of arguments) and you will see a usage screen.  
@@ -418,7 +418,7 @@ Caporaso JG., Kuczynski J., Stombaugh J., Bittinger K., Bushman FD., Costello EK
 
 Caporaso JG., Bittinger K., Bushman FD., Desantis TZ., Andersen GL., Knight R. (2010b). PyNAST: A flexible tool for aligning sequences to a template alignment. Bioinformatics 26:266–267.
 
-Krohn A. (2015). akutils: Facilitating analyses of microbial communities through QIIME. Zenodo. 10.5281/zenodo.18615
+Krohn A. (2016). akutils-v1.2: Facilitating analyses of microbial communities through QIIME. Zenodo. 10.5281/zenodo.56764
 
 Mahé F., Rognes T., Quince C., de Vargas C., Dunthorn M. (2014). Swarm: robust and fast clustering method for amplicon-based studies. PeerJ 2:e593.
 
