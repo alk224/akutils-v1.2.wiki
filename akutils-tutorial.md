@@ -379,20 +379,21 @@ The workflow will constantly be refreshing the output file which can be found wi
 
 Browse to this file via Nautilus (Ubuntu version of Windows Explorer or Macintosh Finder) and double click on it. You want to use Chrome browser for full compatibility with the Emperor plugin. Firefox seems to work with Emperor, but refuses to open the fasta sequences and mafft alignments. The output will have collapsible panels within which you can view various items. Click on a panel to expand it to view contents.
 
-Run summary data: biom summary data and a log file  
-OTU tables and sample metadata: your supplied mapping files and various biom files  
-Sequencing summary data by L7 taxon assignment: summary of # OTUs vs # taxa  
-Unaligned sequences: fasta files for each OTU  
-MAFFT alignments of multi-sequence OTUs: alignments of those complicated OTUs  
-Taxonomic plots: bar and pie charts by sample and category  
-Alpha diversity: statistical output and rarefaction plots (rarefied data only)  
-Beta diversity: statistical output, PCoA, and NMDS plots  
-Group significance: Kruskal-Wallis comparisons of categories  
-Rank abundance: rank abundance plots  
-Supervised learning: RandomForests output  
-Biplots: taxonomy mapped onto PCoA plots  
-Phylogenetic tree plots: phylum-level and more detailed plots  
-Network plots: Network representation of you data by category  
+***Output descriptions:***  
+**Run summary data:** biom summary data and a log file  
+**OTU tables and sample metadata:** your supplied mapping files and various biom files  
+**Sequencing summary data by L7 taxon assignment:** summary of # OTUs vs # taxa  
+**Unaligned sequences:** fasta files for each OTU  
+**MAFFT alignments of multi-sequence OTUs:** alignments of those complicated OTUs  
+**Taxonomic plots:** bar and pie charts by sample and category  
+**Alpha diversity:** statistical output and rarefaction plots (rarefied data only)  
+**Beta diversity:** statistical output, PCoA, and NMDS plots  
+**Group significance:** Kruskal-Wallis comparisons of categories  
+**Rank abundance:** rank abundance plots  
+**Supervised learning:** RandomForests output  
+**Biplots:** taxonomy mapped onto PCoA plots  
+**Phylogenetic tree plots:** phylum-level and more detailed plots  
+**Network plots:** Network representation of your data by category  
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial33.png)  
 
