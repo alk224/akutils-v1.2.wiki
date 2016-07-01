@@ -335,7 +335,7 @@ You can see a number of OTU tables (.biom files) and associated summary files (.
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial28.png)  
 
-This tells us there are 15 samples, 8 OTUs, and 11,280 reads across all samples. The lowest count sample has 346 reads, while the highest count is 1108. This is a mock community with 8 OTUs and a hypothetical table density of 0.6, so I'm pretty happy with the output.
+This tells us there are 15 samples, 8 OTUs, and 11,280 reads across all samples. The lowest count sample has 346 reads, while the highest count is 1108. This is a mock community with 8 OTUs and a hypothetical table density of 0.6, so I'm pretty happy with the output. You may also notice that while we started out with over 30,000 reads, less than 12,000 now remain. Almost 2/3 of the data was lost during processing. Most of this is during quality filtering and a small amount more during chimera filtering. This is typical in my experience and you are better off without the low-quality data.  
 
 **Align your output sequences and make a tree:**  
 Not always necessary, but very helpful for certain applications, especially when sequences in your data may not be among those in your reference. If you have OTUs present that are absent from a supplied phylogeny as tree tips, your downstream analysis may crash. Since you are now amid an akutils workflow, the next step is very easy. Because this is a 16S analysis, the next command will align your sequences with PyNAST (Caporaso et al., 2010b) against your supplied template and lanemask files, then build a phylogeny with Fasttree (Price et al., 2009).
