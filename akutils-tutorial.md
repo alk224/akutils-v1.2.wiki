@@ -168,7 +168,7 @@ If there are very short reads left over, they may cause problems downstream. In 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial11.png)  
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial12.png)  
 
-Looking at this output, it seems these reads are OK to use as is. Had there been some very short reads (it happens, even reads with just 1 base remaining), you can filter your reads with the [filter_fastq_by_length.sh](https://github.com/alk224/akutils-v1.2/wiki/filter_fastq_by_length.sh) command. Just to go through the exercise, lets filter the data to keep reads only 140-151 bases. That should remove a single sequence which is too short (139bp) in the r1 file. Importantly, the filtering script requires all your fastq files as input and will keep them all in phase to avoid trouble later on.
+The first column is the number of reads for an observed length, and the second column is the corresponding sequence length. Looking at this output, it seems these reads are OK to use as is. Had there been some very short reads (it happens, even reads with just 1 base remaining), you can filter your reads with the [filter_fastq_by_length.sh](https://github.com/alk224/akutils-v1.2/wiki/filter_fastq_by_length.sh) command. Just to go through the exercise, lets filter the data to keep reads only 140-151 bases. That should remove a single sequence which is too short (139bp) in the r1 file. Importantly, the filtering script requires all your fastq files as input and will keep them all in phase to avoid trouble later on.
 
 **Filter by length with filter_fastq_by_length.sh:**  
 
@@ -307,7 +307,7 @@ This will run for a minute or so and you will see output scroll across your term
 
 You can see a log file which you can inspect with the cat command. This is a longer file, so you might be better off with a command like less instead:
 
-    less less log_pick_otus_20160630_0515PM.txt  
+    less log_pick_otus_20160630_0515PM.txt  
 
 Note the time/date stamp, so again you can't just copy and paste the above command. Less is nicer for scrolling through long files whereas with cat you are scrolling through your terminal which can be frustrating at times. Type "q" to exit less.  
 
@@ -335,7 +335,7 @@ You can see a number of OTU tables (.biom files) and associated summary files (.
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial28.png)  
 
-This tells us there are 15 samples, 8 OTUs, and 11,280 reads across all samples. The lowest count sample has 346 reads, while the highest count is 1108. This is a mock community with a hypothetical table density of 0.6, so I'm pretty happy with 0.608.
+This tells us there are 15 samples, 8 OTUs, and 11,280 reads across all samples. The lowest count sample has 346 reads, while the highest count is 1108. This is a mock community with 8 OTUs and a hypothetical table density of 0.6, so I'm pretty happy with the output.
 
 **Align your output sequences and make a tree:**  
 Not always necessary, but very helpful for certain applications, especially when sequences in your data may not be among those in your reference. If you have OTUs present that are absent from a supplied phylogeny as tree tips, your downstream analysis may crash. Since you are now amid an akutils workflow, the next step is very easy. Because this is a 16S analysis, the next command will align your sequences with PyNAST (Caporaso et al., 2010b) against your supplied template and lanemask files, then build a phylogeny with Fasttree (Price et al., 2009).
@@ -349,49 +349,56 @@ Output from this command can be found in swarm_otus_d1/pynast_alignment/. Look i
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial29.png)  
 
 **Run the core diversity workflow to generate plots and statistics:**  
-akutils will automatically find the tree you just made (if "Tree" is set to "AUTO" in the config file -- default) for the purposes of calculating phylogenetic diversity and UniFrac metrics. This command will output most of what you might need for a typical analysis, and is accessible via a user-friendly html-based interface. I have tried to make it contain more of what I like to see as well as be easier to navigate than the stock QIIME output (from core_diversity_analyses.py), though that output was the inspiration for this script. Before you run core_diversity, check your mapping categories with mapcats.sh:
+akutils will automatically find the tree you just made (if "Tree" is set to "AUTO" in the config file -- default) for the purposes of calculating phylogenetic diversity and UniFrac metrics. This command will output most of what you might need for a typical analysis, and is accessible via a user-friendly html-based interface. I have tried to make it contain more of what I like to see as well as be easier to navigate than the stock QIIME output (from core_diversity_analyses.py), though that output was the inspiration for this script.
+
+**Before you run core_diversity, check your mapping categories with mapcats.sh:**  
 
     mapcats.sh map.mock.16S.nodils.txt  
 
-This will output a comma-separated list of all of your mapping file categories:
+This will output a comma-separated list of all of your mapping file categories:  
 
-*Mapping file: map.mock.16S.nodils.txt*  
-*Categories: BarcodeSequence,LinkerPrimerSequence,Community,Plate,Well,BarcodeName,Dilution,Column,Rep,Description*  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial30.png)  
 
 The category you care about for this tutorial is "Community." Run the core_diversity command without arguments to view the usage:
 
-    akutils core_diversity
+    akutils core_diversity  
 
-Using the "03" table from within the pick_otus output, now run the core_diversity workflow:
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial31.png)  
+
+**Using the "03_table.biom" file from within the pick_otus output, now run the core_diversity workflow:**  
 
     akutils core_diversity swarm_otus_d1/OTU_tables_blast_taxonomy/03_table.biom map.mock.16S.nodils.txt Community 20  
 
-Adjust the number of cores to something appropriate for your own system (I have 24 cores on mine).
+Adjust the number of cores to something appropriate for your own system (I have 24 cores on mine). This command will run for a few minutes (7 min, 39 sec on my system, or closer to an hour on my netbook running Ubuntu in VirtualBox).
 
 The workflow will constantly be refreshing the output file which can be found within the OTU tables directory. In this case, the file you want is:
 
     swarm_otus_d1/OTU_tables_blast_taxonomy/core_diversity/03_table_depth349/index.html  
 
-Browse to this file via Nautilus (Ubuntu version of Windows Explorer or Macintosh Finder) and double click on it. You want to use Chrome browser for full compatibility with the Emperor plugin. The output will have collapsible panels within which you can view various items:
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial32.png)  
 
-Run summary data: biom summary data and a log file
-OTU tables and sample metadata: your supplied mapping files and various biom files
-Sequencing summary data by L7 taxon assignment: summary of # OTUs vs # taxa
-Unaligned sequences: fasta files for each OTU
-MAFFT alignments of multi-sequence OTUs: alignments of those complicated OTUs
-Taxonomic plots: bar and pie charts by sample and category
-Alpha diversity: statistical output and rarefaction plots (rarefied data only)
-Beta diversity: statistical output, PCoA, and NMDS plots
-Group significance: Kruskal-Wallis comparisons of categories
-Rank abundance: rank abundance plots
-Supervised learning: RandomForests output
-Biplots: taxonomy mapped onto PCoA plots
-Phylogenetic tree plots: phylum-level and more detailed plots
-Network plots: Network representation of you data by category
+Browse to this file via Nautilus (Ubuntu version of Windows Explorer or Macintosh Finder) and double click on it. You want to use Chrome browser for full compatibility with the Emperor plugin. Firefox seems to work with Emperor, but refuses to open the fasta sequences and mafft alignments. The output will have collapsible panels within which you can view various items. Click on a panel to expand it to view contents.
+
+Run summary data: biom summary data and a log file  
+OTU tables and sample metadata: your supplied mapping files and various biom files  
+Sequencing summary data by L7 taxon assignment: summary of # OTUs vs # taxa  
+Unaligned sequences: fasta files for each OTU  
+MAFFT alignments of multi-sequence OTUs: alignments of those complicated OTUs  
+Taxonomic plots: bar and pie charts by sample and category  
+Alpha diversity: statistical output and rarefaction plots (rarefied data only)  
+Beta diversity: statistical output, PCoA, and NMDS plots  
+Group significance: Kruskal-Wallis comparisons of categories  
+Rank abundance: rank abundance plots  
+Supervised learning: RandomForests output  
+Biplots: taxonomy mapped onto PCoA plots  
+Phylogenetic tree plots: phylum-level and more detailed plots  
+Network plots: Network representation of you data by category  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial33.png)  
 
 Note that there are no MAFFT-aligned OTUs in this case since this analysis will yield a "perfect result." Rerun the core_diversity on the n2_table.biom file and observe the difference.
 
-The tree and network plots are still a little clunky, but I will improve them with time.
+The tree and network plots are still a little clunky, but I may improve them with time. I like to look at the "Phylum_tree.pdf" just to make sure my tree is OK. If you see colors well-segregated, your tree is good. If colors are mixed up, you have a problem. Keep in mind that default colors in R can be difficult to distinguish, so sometimes what looks mixed up is actually a good tree.
 
 Normalized and rarefied outputs will yield subtly different results. Read the "Waste Not Want Not" paper (McMurdie and Holmes, 2014) for an excellent background to the difference in these approaches. Try to make an informed decision about which to use, rather than cherry-picking your result.
 
