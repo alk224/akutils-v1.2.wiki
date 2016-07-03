@@ -5,10 +5,10 @@
 
     akutils strip_primers <mode> <read1> <read2> <index1> <index2>  
 
-    Requires a primer file to be present (primer_file.txt).  
-        -- only processes up to the first two primers in the file.  
-    Must supply at least one valid fastq file with .fq or .fastq extension.  
-    <mode> -- 0, 1, or 2. This indicates the number of index files supplied.  
+        Requires a primer file to be present (primer_file.txt).  
+            -- only processes up to the first two primers in the file.  
+        Must supply at least one valid fastq file with .fq or .fastq extension.  
+        <mode> -- 0, 1, or 2. This indicates the number of index files supplied.  
 
 **Output:**  
 Resulting files will be output to a subdirectory called strip_primers_out and appended with the primers issued with the command.
