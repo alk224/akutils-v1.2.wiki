@@ -5,7 +5,7 @@ This tutorial assumes you have this [test data repository](https://github.com/al
 **Use the help pages and tab autocomplete!**  
  1) Type any akutils command with no argument (or the wrong number of arguments) and you will see a usage screen.  
  2) Use autocomplete with your tab key. Autocomplete is enabled for akutils commands, so you can type "akutils" and then double-tap the tab key to see available options.  
- 3) You can call command-specific help with -h or --help for all commands.  
+ 3) You can call command-specific help passing "help" as an argument for all commands.  
  4) Help pages have been migrated to the [akutils wiki](https://github.com/alk224/akutils-v1.2/wiki). All commands are listed in the sidebar.  
 
 **Start by setting up a new config file for akutils.**  
