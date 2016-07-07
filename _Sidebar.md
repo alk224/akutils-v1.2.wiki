@@ -37,6 +37,7 @@
 [akutils tutorial](https://github.com/alk224/akutils-v1.2/wiki/akutils-tutorial)  
 [ITS analysis](https://github.com/alk224/akutils-v1.2/wiki/ITS-analysis)  
 [slurm usage](https://github.com/alk224/akutils-v1.2/wiki/slurm-usage)  
+[Running akutils on monsoon](https://github.com/alk224/akutils-v1.2/wiki/monsoon-usage)  
 
 **akutils wiki home:**  
 [akutils wiki home](https://github.com/alk224/akutils-v1.2/wiki)  
