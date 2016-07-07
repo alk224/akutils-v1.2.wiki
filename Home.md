@@ -9,7 +9,11 @@ Executing any akutils command with no arguments will bring up a usage screen. Th
 See the README file which has detailed documentation: [akutils-v1.2 README](http://alk224.github.io/akutils-v1.2/).
 
 **Getting akutils (short instructions):**  
- 1) Install Ubuntu14.04LTS. I prefer [14.04.1](http://old-releases.ubuntu.com/releases/14.04.2/ubuntu-14.04.1-desktop-amd64.iso), and then upgrading manually.  
+ 1) Install Ubuntu14.04LTS. I prefer [14.04.1](http://old-releases.ubuntu.com/releases/14.04.2/ubuntu-14.04.1-desktop-amd64.iso), and then upgrade manually.  
+
+    sudo apt-get update  
+    sudo apt-get -yfm upgrade  
+
  2) If in a VirtualBox, run this command to allow your screen resolution to expand to your host hardware:
 
     sudo apt-get install virtualbox-guest-x11  
