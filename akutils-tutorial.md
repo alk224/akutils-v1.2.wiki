@@ -91,7 +91,7 @@ Run the akutils configuration utility. It is interactive, so will ask explicitly
 
     akutils configure
 
-Fields to change (change $HOME to actual path on your system):  
+Fields to change (change $HOME to actual path on your system -- see below):  
 
     Reference: $HOME/QIIME_test_data_16S/tutorial/gg_database/515f_806r_composite.fasta  
     Taxonomy: $HOME/QIIME_test_data_16S/tutorial/gg_database/515f_806r_composite_taxonomy.txt  
@@ -100,7 +100,13 @@ Fields to change (change $HOME to actual path on your system):
     Alignment_lanemask: $HOME/QIIME_test_data_16S/tutorial/gg_database/lanemask_in_1s_and_0s  
     CPU_cores: Enter number of processors you wish to use  
 
-Hit enter at the rest of the fields to leave them unchanged.
+Hit enter at the rest of the fields to leave them unchanged.  
+
+You can determine what "$HOME" should be with the echo command:  
+
+    echo $HOME  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial41.png)  
 
 **Check the contents of your config file by running:**  
 
@@ -141,15 +147,15 @@ Repeat the primer_file utility, adding 806R the second time, resulting in the fo
 
     akutils strip_primers 1 r1.trim.fastq r2.trim.fastq idx.trim.fastq  
 
-This command will have produced a new subdirectory called "strip_primers_out." Looking into this directory, you can see your files with "noprimers" added to the file names, and a log with details on primer removal.
+This command will have produced a new subdirectory called "strip_primers_out" with the primer names used appended to the end of the directory name (strip_primers_out_515F-806R). Looking into this directory, you can see your files with "noprimers" added to the file names, and a log with details on primer removal.
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial9.png)  
 
-You should always check the log files if you have any doubts or questions during your data processing. If you inspect this log, you will find that primers were actually detected and removed! Why might this be? PCR and sequencing can create artifacts which can yield primers in the wrong positions (PCR artifacts, chimeric sequences). Alternatively, maybe your "Cutadapt_errors" setting in your config file is too relaxed. You could use the config utility to make this more stringent by setting it to a lower value. Before moving forward with this data, let's check these files out to make sure they don't need more attention.
+You should always check the log files if you have any doubts or questions during your data processing. If you inspect this log, you will find that primers were actually detected and removed! Why might this be? PCR and sequencing can create artifacts which can yield primers in the wrong positions (PCR artifacts, chimeric sequences). Alternatively, maybe your "Cutadapt_errors" setting in your config file is too relaxed. You could use the config utility to make this more stringent by setting it to a lower value. In this case, neither is true because we didn't use the reverse/complemented primer sequences (515Frc/806Rrc). For real data sets, you want to use reverse/complemented primers at this step to remove the read-through at the 3' end. Before moving forward with this data, and not worrying about which primers we used right now, let's check these files out to make sure they don't need more attention.
 
 **Navigate into the strip_primers_out directory:**  
 
-    cd strip_primers_out/  
+    cd strip_primers_out_515F-806R/  
 
 **Generate length histograms of the read files:**  
 
