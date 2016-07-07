@@ -114,7 +114,7 @@ You can modify your bashrc with the nano text editor:
 
     nano ~/.bashrc  
 
-After you made changes to this file, you need to resource it to set up your new environment:  
+After you made changes to this file, you need to source it to set up your new environment:  
 
     source ~/.bashrc  
 
