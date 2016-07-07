@@ -95,6 +95,8 @@ If I check my email there is a note from the slurm queue about my job starting:
 
 You can also look at the output file with cat or tail to view job progress. This works best when your scripts have decent logging functions. I like to use the watch command with n1 (every second refresh) to tail the last 40 lines of the output to monitor job progress:  
 
+    watch -n1 tail -40 output_slurmjob_akutils_test.txt  
+
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial57.png)  
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial58.png)  
