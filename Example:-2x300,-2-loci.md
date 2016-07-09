@@ -51,7 +51,7 @@ First notice that read 2 has lower quality than read 1. This is perfectly normal
 
 **Primer removal**  
 
-Use the akutils primer_file command to get the reverse/complemented primer sequences from the akutils primer database and start the removal of primers from the 16S component:  
+Use the [akutils primer_file](https://github.com/alk224/akutils-v1.2/wiki/akutils-primer_file) command to get the reverse/complemented primer sequences from the akutils primer database and start the removal of primers from the 16S component:  
 
     akutils primer_file  
 
@@ -94,14 +94,24 @@ First, list the current contents of the raw_data directory:
     ls -l  
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut15.png)  
 
+This shows the new directories where the strip_primers output resides. Navigate into these directories (I have two terminal windows open that I am working from, one for each locus):  
 
+    cd strip_primers_out_515Frc-806Rrc/  
+    cd strip_primers_out_5.8S_Funrc-ITS4_Funrc/  
 
+And list the contents of those directories (only showing 16S, but you should do it for both):  
 
+    ls -l  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut16.png)  
 
+You can see a log file there, which you should inspect. It has a bunch of lines because it contains your output from the cutadapt command which provides quite a bit of detail about what occurred during trimming. There is also a little amount of detail from the akutils strip_primers command including the primers used and the runtime. 
+
+Use cat to view the log file (adjust command to your own file name):  
+
+    cat log_strip_primers_20160708_0633PM.txt  
 
 
 *Will continue wiki construction soon! (7/9/16)*  
-
 
 
 
