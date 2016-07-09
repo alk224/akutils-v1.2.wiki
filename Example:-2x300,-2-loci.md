@@ -23,7 +23,6 @@ Next I will peek at the maps with the head command to make sure they are tab-del
 
     head map.16S.txt  
     head map.ITS.txt  
-
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut03.png)  
 
 **Fastqc to check raw qualities**  
@@ -32,25 +31,20 @@ Looks good, as did the other one (not shown here). Next I want to get a sense of
 
     fastqc read1.fastq  
     fastqc read2.fastq  
-
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut04.png)  
 
 Fastqc will report progress at 5% increments. As I mentioned, these are large files so I will do something else for a bit while these process (~15 minutes). To process the second read, I opened a second terminal and started fastqc on read2 simultaneously:  
-
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut05.png)  
 
 When fastqc is done, it will deposit a directory for each read as well as a .zip archive of the same result (handy if you need to email to your PI or a collaborator). In this screenshot I have also expanded the read_fastqc directory to reveal the fastqc_report.html file within:  
-
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut06.png)  
 
 Open fastqc_report.html in a browser. There will be a separate file for each read that you should inspect. Fastqc is meant mainly for genomic sequencing data whereas amplicon data has plenty of nuance that will cause fastqc to flag several portions of your reads for quality issues. This is normal, and you should simply pay attention to quality here. Even though fastqc indicates there are quality issues with these reads, I am quite comfortable moving forward from here:  
 
 **Read 1 quality**  
-
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut07.png)  
 
 **Read 2 quality**  
-
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut08.png)  
 
 First notice that read 2 has lower quality than read 1. This is perfectly normal. Also notice the x-axis scale is not linear, so that precipitous drop in quality near the end is actually over a bit of distance with respect to the entirety of the read. Keep in mind this is just a starting place, and at this point we just want to know what the overall quality of the run is. My sense is these data are pretty nice and I will be able to use most of the reads. Some of the 3' low quality comes from sequencing through the 16S data (~50% of the run), so primer removal will improve upon the quality seen here. Read joining will further "rescue" some of the lower quality bases by alignment consensus.  
@@ -62,27 +56,23 @@ Use the akutils primer_file command to get the reverse/complemented primer seque
     akutils primer_file  
 
 When I have done this for both primers, I get the following output:  
-
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut09.png)  
 
 And now I can issue the command to remove 16S primers. Remember to issue the command first with no arguments to bring up usage:  
 
     akutils strip_primers  
     akutils strip_primers 1 read1.fastq read2.fastq index1.fastq  
-
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut10.png)  
 
 This will take a while, but since the primers have already been read into the command, I can delete the existing primer file and get the ITS2 primers removing at the same time by building a new primer_file.txt:  
 
     rm primer_file.txt  
     akutils primer_file  
-
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut11.png)  
 
 And then removing ITS2 primers as well (exact same command as for 16S):  
 
     akutils strip_primers 1 read1.fastq read2.fastq index1.fastq  
-
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut12.png)  
 
 The end of the output gives me runtime for each data set. This is often important information to know if you are requesting resources on a computing resource (such as Monsoon at NAU). Here we see the 16S ran for about 45 minutes while the ITS ran for about 51 minutes:  
