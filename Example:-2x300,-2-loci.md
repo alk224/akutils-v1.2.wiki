@@ -58,10 +58,12 @@ Use the [akutils primer_file](https://github.com/alk224/akutils-v1.2/wiki/akutil
 When I have done this for both primers, I get the following output:  
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut09.png)  
 
-And now I can issue the command to remove 16S primers. Remember to issue the command first with no arguments to bring up usage:  
+The order of primers in the file here is important. Since we are doing directional primer removal (removing the rev/comp primer sequence used to produce read 1 from the tail of read 2 and vice versa), the primer name that corresponds to the first read must be first in the primer file. In this case, 515F was used to produce the first read, and 806R was used to produce the second read.
+
+Now I can issue the command to remove 16S primers. Remember to issue the command first with no arguments to bring up usage:  
 
     akutils strip_primers  
-    akutils strip_primers 1 read1.fastq read2.fastq index1.fastq  
+    akutils strip_primers 13 read1.fastq read2.fastq index1.fastq  
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut10.png)  
 
 This will take a while, but since the primers have already been read into the command, I can delete the existing primer file and get the ITS2 primers removing at the same time by building a new primer_file.txt:  
@@ -70,9 +72,11 @@ This will take a while, but since the primers have already been read into the co
     akutils primer_file  
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut11.png)  
 
-And then removing ITS2 primers as well (exact same command as for 16S):  
+Note the order of primers here. In our lab we sequence ITS2 in a "reverse direction" which reads from the LSU position first (ITS4_Fun), and from the 5.8S position second (5.8S_Fun).
 
-    akutils strip_primers 1 read1.fastq read2.fastq index1.fastq  
+Now remove ITS2 primers as well (exact same command as for 16S):  
+
+    akutils strip_primers 13 read1.fastq read2.fastq index1.fastq  
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut12.png)  
 
 The end of the output gives me runtime for each data set. This is often important information to know if you are requesting resources on a computing resource (such as Monsoon at NAU). Here we see the 16S ran for about 45 minutes while the ITS ran for about 51 minutes:  
