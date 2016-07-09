@@ -33,12 +33,29 @@ Next I will peek at the maps with the head command to make sure they are tab-del
 Looks good, as did the other one (not shown here). Next I want to get a sense of the raw fastq data. To do this I will use [fastqc](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/). If you don't know fastqc, you should try it out. Here is the very simple syntax:  
 
     fastqc read1.fastq  
+    fastqc read2.fastq  
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut04.png)  
 
 Fastqc will report progress at 5% increments. As I mentioned, these are large files so I will do something else for a bit while these process (~15 minutes). To process the second read, I opened a second terminal and started fastqc on read2 simultaneously:  
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut05.png)  
+
+When fastqc is done, it will deposit a directory for each read as well as a .zip archive of the same result (handy if you need to email to your PI or a collaborator). In this screenshot I have also expanded the read_fastqc directory to reveal the fastqc_report.html file within:  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut06.png)  
+
+Open fastqc_report.html in a browser. There will be a separate file for each read that you should inspect. Fastqc is meant mainly for genomic data and amplicon data has plenty of nuance that will cause fastqc to flag several portions of your reads for quality issues. This is normal, and you should simply pay attention to quality here. Even though fastqc indicates there are quality issues with these reads, I am quite comfortable moving forward from here:  
+
+**Read 1 quality**  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut07.png)  
+
+**Read 2 quality**  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut08.png)  
+
+First notice that read 2 has lower quality than read 1. This is also perfectly normal. Next notice the x-axis scale is not linear.
 
 
 
