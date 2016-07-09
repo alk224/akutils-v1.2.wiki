@@ -55,8 +55,39 @@ Open fastqc_report.html in a browser. There will be a separate file for each rea
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut08.png)  
 
-First notice that read 2 has lower quality than read 1. This is also perfectly normal. Next notice the x-axis scale is not linear.
+First notice that read 2 has lower quality than read 1. This is also perfectly normal. Also notice the x-axis scale is not linear, so that precipitous drop in quality near the end is actually over a bit of distance with respect to the entirety of the read. Keep in mind this is just a starting place, and at this point we just want to know what the overall quality of the run is. My sense is these data are pretty nice and I will be able to use most of the reads. Some of the 3' low quality comes from sequencing through the 16S data (~50% of the run), so primer removal will improve upon the quality seen here. Read joining will further "rescue" some of the lower quality bases by alignment consensus.  
 
+**Primer removal**  
+
+Use the akutils primer_file command to get the reverse/complemented primer sequences from the akutils primer database and start the removal of primers from the 16S component:  
+
+    akutils primer_file  
+
+When I have done this for both primers, I get the following output:  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut09.png)  
+
+And now I can issue the command to remove 16S primers. Remember to issue the command first with no arguments to bring up usage:  
+
+    akutils strip_primers  
+    akutils strip_primers 1 read1.fastq read2.fastq index1.fastq  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut10.png)  
+
+This will take a while, but since the primers have already been read into the command, I can delete the existing primer file and get the ITS2 primers removing at the same time by building a new primer_file.txt:  
+
+    rm primer_file.txt  
+    akutils primer_file  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut11.png)  
+
+And then removing ITS2 primers as well (exact same command as for 16S):  
+
+    akutils strip_primers 1 read1.fastq read2.fastq index1.fastq  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut12.png)  
+
+**Check results of primer removal by generating length histograms of fastqs**  
 
 
 
