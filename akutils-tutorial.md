@@ -1,4 +1,4 @@
-### akutils tutorial  
+### akutils tutorial (reduced 2x150 data set)  
 
 This tutorial assumes you have this [test data repository](https://github.com/alk224/QIIME_test_data_16S) in place. If you used the [akutils_ubuntu_installer](https://github.com/alk224/akutils_ubuntu_installer), this repository was automatically cloned for you. You will be guided through a typical workflow in QIIME (Caporaso et al., 2010a) using the framework of akutils (Krohn, 2016).
 
