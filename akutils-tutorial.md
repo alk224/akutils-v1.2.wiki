@@ -143,11 +143,11 @@ Repeat the primer_file utility, adding 806R the second time, resulting in the fo
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial8.png)  
 
-**Now run the command. You have one index file, so mode is "1":**  
+**Now run the command. You have one index file, so first digit of mode is "1" and you are doing 3' trimming, so the second digit is "3". The mode will therefore be "13":**  
 
-    akutils strip_primers 1 r1.trim.fastq r2.trim.fastq idx.trim.fastq  
+    akutils strip_primers 13 r1.trim.fastq r2.trim.fastq idx.trim.fastq  
 
-This command will have produced a new subdirectory called "strip_primers_out" with the primer names used appended to the end of the directory name (strip_primers_out_515F-806R). Looking into this directory, you can see your files with "noprimers" added to the file names, and a log with details on primer removal.
+This command will have produced a new subdirectory called "strip_primers_out" with primer names and trimming mode appended to the end of the directory name (strip_primers_out_515F-806R_3prime). Looking into this directory, you can see your files with "noprimers" added to the file names, and a log with details on primer removal.
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial9.png)  
 
@@ -155,7 +155,7 @@ You should always check the log files if you have any doubts or questions during
 
 **Navigate into the strip_primers_out directory:**  
 
-    cd strip_primers_out_515F-806R/  
+    cd strip_primers_out_515F-806R_3prime/  
 
 **Generate length histograms of the read files:**  
 
@@ -213,7 +213,7 @@ Finally, this script performs the mapping of your data against the PhiX genome w
 
 **Perform phix removal, calling the length-filtered data and creating a new directory in the raw_data folder called "phix_filtered":**  
 
-    akutils phix_filtering phix_filtered map.mock.16S.nodils.txt strip_primers_out/idx.trim.noprimers.140-151.fastq strip_primers_out/r1.trim.noprimers.140-151.fastq strip_primers_out/r2.trim.noprimers.140-151.fastq  
+    akutils phix_filtering phix_filtered map.mock.16S.nodils.txt strip_primers_out_515F-806R_3prime/idx.trim.noprimers.140-151.fastq strip_primers_out_515F-806R_3prime/r1.trim.noprimers.140-151.fastq strip_primers_out_515F-806R_3prime/r2.trim.noprimers.140-151.fastq  
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/tutorial16.png)  
 
