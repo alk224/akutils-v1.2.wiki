@@ -8,10 +8,26 @@
         Requires a primer file to be present (primer_file.txt).  
             -- only processes up to the first two primers in the file.  
         Must supply at least one valid fastq file with .fq or .fastq extension.  
-        <mode> -- 0, 1, or 2. This indicates the number of index files supplied.  
+        <mode> -- Two digits denoting trimming mode and count of supplied indexes.  
+            First digit:	0, 1, or 2 -- the number of index files supplied.  
+            Second digit:	3, 5, or B -- end to trim primers from.  
 
 **Output:**  
-Resulting files will be output to a subdirectory called strip_primers_out and appended with the primers issued with the command.
+Resulting files will be output to a subdirectory called strip_primers_out and appended with the primers and filtering mode.
+
+**Examples:**  
+
+    akutils strip_primers 13 read1.fq read2.fq index1.fq  
+
+        13 denotes a single index file and 3' trimming (most common)  
+
+    akutils strip_primers 25 read1.fq read2.fq index1.fq index2.fq  
+
+        25 denotes two index files and anchored 5' trimming  
+
+akutils strip_primers 1B read1.fq read2.fq index1.fq  
+
+        1B denotes a single index file and primer trimming at both ends  
 
 Requires primer_file.txt to function. If not present, will call the primer_file function in akutils to produce one. Can modify this file further (or create a new one) with the the primer_file command:
 
