@@ -89,7 +89,7 @@ And then removing ITS2 primers as well (exact same command as for 16S):
 
 **Check results of primer removal by generating length histograms of fastqs**  
 
-
+*Will continue wiki construction soon! (7/8/16)*  
 
 
 
