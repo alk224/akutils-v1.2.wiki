@@ -1,3 +1,34 @@
 # Example: 2x300 sequencing, 2 loci on the same run (16S and ITS2)  
 
-Wiki in progress 7/8/16
+***Wiki in progress 7/8/16***  
+
+Here is an example analysis from start to finish. A colleague agreed to let me post the analysis I am doing for him as I work through it here, so it represents real data we hope to one day publish. This analysis encompasses 45 samples from a total of 192 on the run. The other samples belonged to other users who requested the same loci and sequencing mode, but are not of interest to us here. Every sample on the run was sequenced for both 16S V4 (515F-806R) and ITS2 (5.8S_fun-ITS4_Fun). Sequencing was carried out on an Illumina MiSeq running in 2x300 mode. 2x300 sequencing uses MiSeq v3 chemistry compared to 2x250 or 2x150 runs which use v2 chemistry. v3 runs allow for imaging of more of the flowcell surface which results in more reads which is useful when you have many samples, or if you are doubling up your loci. However, 300 base reads are longer than the 16S v4 product (~253bp primer to primer), so we will want to take care to remove 3' primer sequences and use reads that are appropriately sized. This run used separate sequencing primers specific to each locus so the start of each read is just beyond the 5' primer. As well, this run used single-indexing so we may encounter higher levels of PhiX contamination and/or sample cross-talk.  
+
+Here is a screenshot of my Nautilus (File browser in Ubuntu) window listing the contents of my raw_data directory:  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut01.png)  
+
+You can see the essentials are present. Both main fastq reads (read1.fastq, read2.fastq), the indexing fastq (index1.fastq) and map file for each locus (map.16S.txt, map.ITS.txt). Those fastq reads are huge files (13.1GB each). To start, I want to make sure my map files look alright. I will use the word count command (wc) with -l to list the number of lines (should be 45 samples):  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut02.png)  
+
+I first did this specifying the 16S map, and got 46 lines in the file (first line is header). Then I used the glob "*" to read both files at the same time and they are both the same length.  
+
+Next I will peek at the maps with the head command to make sure they are tab-delimited as sometimes LibreOffice saves my map files as comma-separated files if I am not careful enough.
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut03.png)  
+
+Looks good, as did the other one (not shown here). Next I want to get a sense of the raw fastq data. To do this I will use [fastqc](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/). If you don't know fastqc, you should try it out. Here is the very simple syntax:  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut04.png)  
+
+Fastqc will report progress at 5% increments. As I mentioned, these are large files so I will do something else for a bit while these process (~15 minutes). To process the second read, I opened a second terminal and started fastqc on read2 simultaneously:  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut05.png)  
+
+
+
+
+
+
+
