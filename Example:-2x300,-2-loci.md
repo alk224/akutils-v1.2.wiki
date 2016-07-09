@@ -14,17 +14,25 @@ Here is a screenshot of my Nautilus (File browser in Ubuntu) window listing the 
 
 You can see the essentials are present. Both main fastq reads (read1.fastq, read2.fastq), the indexing fastq (index1.fastq) and map file for each locus (map.16S.txt, map.ITS.txt). Those fastq reads are huge files (13.1GB each). To start, I want to make sure my map files look alright. I will use the word count command (wc) with -l to list the number of lines (should be 45 samples):  
 
+    wc -l map.16S.txt  
+    wc -l map.*  
+
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut02.png)  
 
 I first did this specifying the 16S map, and got 46 lines in the file (first line is header). Then I used the glob "*" to read both files at the same time and they are both the same length.  
 
-Next I will peek at the maps with the head command to make sure they are tab-delimited as sometimes LibreOffice saves my map files as comma-separated files if I am not careful enough.
+Next I will peek at the maps with the head command to make sure they are tab-delimited as sometimes LibreOffice saves my map files as comma-separated files if I am not careful enough.  
+
+    head map.16S.txt  
+    head map.ITS.txt  
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut03.png)  
 
 **Fastqc to check raw qualities**  
 
 Looks good, as did the other one (not shown here). Next I want to get a sense of the raw fastq data. To do this I will use [fastqc](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/). If you don't know fastqc, you should try it out. Here is the very simple syntax:  
+
+    fastqc read1.fastq  
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut04.png)  
 
