@@ -25,7 +25,7 @@ Resulting files will be output to a subdirectory called strip_primers_out and ap
 
         25 denotes two index files and anchored 5' trimming  
 
-akutils strip_primers 1B read1.fq read2.fq index1.fq  
+    akutils strip_primers 1B read1.fq read2.fq index1.fq  
 
         1B denotes a single index file and primer trimming at both ends  
 
@@ -35,6 +35,10 @@ Requires primer_file.txt to function. If not present, will call the primer_file 
 
 **Sequence orientation:*  
 If removing primers from 3' end of reads, use reverse/complemented sequences. In the akutils primer database these have the "rc" suffix. This is the most common usage.  
+
+5' trimming should use forward sequences. 5' trimming is needed when the start of your sequence contains a PCR primer. This happens when "universal" sequencing primers are used.  
+
+If your sequence could occur on either end, use the "B" option. Will search the same sequence on both ends (does not reverse complement).  
 
 **Configurable settings (akutils config file):**  
 
