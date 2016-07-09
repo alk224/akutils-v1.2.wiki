@@ -38,6 +38,7 @@
 [ITS analysis](https://github.com/alk224/akutils-v1.2/wiki/ITS-analysis)  
 [slurm usage](https://github.com/alk224/akutils-v1.2/wiki/slurm-usage)  
 [Running akutils on monsoon](https://github.com/alk224/akutils-v1.2/wiki/monsoon-usage)  
+[Example: 2x300, 2 loci](https://github.com/alk224/akutils-v1.2/wiki/Example:-2x300,-2-loci)  
 
 **akutils wiki home:**  
 [akutils wiki home](https://github.com/alk224/akutils-v1.2/wiki)  
