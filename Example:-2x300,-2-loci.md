@@ -15,7 +15,6 @@ You can see the essentials are present. Both main fastq reads (read1.fastq, read
 
     wc -l map.16S.txt  
     wc -l map.*  
-
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut02.png)  
 
 I first did this specifying the 16S map, and got 46 lines in the file (first line is header). Then I used the glob "*" to read both files at the same time and they are both the same length.  
