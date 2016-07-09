@@ -7,7 +7,6 @@ Here is an example analysis from start to finish. A colleague agreed to let me p
 **Check raw files -- map files and fastqs**  
 
 Here is a screenshot of my Nautilus (File browser in Ubuntu) window listing the contents of my raw_data directory:  
-
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut01.png)  
 
 **Mapping files**  
