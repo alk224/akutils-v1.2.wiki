@@ -60,7 +60,7 @@ When I have done this for both primers, I get the following output:
 
 The order of primers in the file here is important. Since we are doing directional primer removal (removing the rev/comp primer sequence used to produce read 1 from the tail of read 2 and vice versa), the primer name that corresponds to the first read must be first in the primer file. In this case, 515F was used to produce the first read, and 806R was used to produce the second read.
 
-Now I can issue the command to remove 16S primers. Remember to issue the command first with no arguments to bring up usage:  
+Now I can issue the command to remove 16S primers. Remember to issue the command first with no arguments to bring up [strip_primers usage](https://github.com/alk224/akutils-v1.2/wiki/akutils-strip_primers):  
 
     akutils strip_primers  
     akutils strip_primers 13 read1.fastq read2.fastq index1.fastq  
