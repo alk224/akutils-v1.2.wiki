@@ -33,7 +33,7 @@ Requires primer_file.txt to function. If not present, will call the primer_file 
 
     akutils primer_file  
 
-**Sequence orientation:*  
+**Sequence orientation:**  
 If removing primers from 3' end of reads, use reverse/complemented sequences. In the akutils primer database these have the "rc" suffix. This is the most common usage.  
 
 5' trimming should use forward sequences. 5' trimming is needed when the start of your sequence contains a PCR primer. This happens when "universal" sequencing primers are used.  
