@@ -79,7 +79,7 @@ Now remove ITS2 primers as well (exact same command as for 16S):
     akutils strip_primers 13 read1.fastq read2.fastq index1.fastq  
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut12.png)  
 
-The end of the output gives me runtime for each data set. This is often important information to know if you are requesting resources on a computing resource (such as Monsoon at NAU). Here we see the 16S ran for about 45 minutes while the ITS ran for about 51 minutes:  
+The end of the output gives me runtime for each data set. This is often important information to know if you are requesting resources on a computing resource (such as Monsoon at NAU). Here we see that both 16S and ITS ran for about 46 minutes:  
 
 *16S:*  
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut13.png)  
@@ -87,14 +87,13 @@ The end of the output gives me runtime for each data set. This is often importan
 *ITS:*  
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut14.png)  
 
-The times are about equivalent, reassuring me that the loci are distributed proportionally across the run (~50% 16S or ITS). The ITS ran a little longer implying greater depth, but the primer sequences were longer, so maybe that incurred additional computational time. I am happy with this result and will move on.  
+The times are about equivalent, reassuring me that the loci are distributed proportionally across the run (~50% 16S or ITS). I am very happy with this result.
 
+You might notice the "9259 empty fastq records found" in the 16S output and a similar message for ITS (only 1667 records). This is important! Primer removal by many methods can result in complete removal of a sequence from a fastq without removing all lines associated with that read from the file. This leaves the fastq header (normal), then a blank line (where sequence should be), then a line with just a "+" sign (normal), and finally another blank line where your qual scores should be. This is OK for some applications, but in my experience it is never OK for QIIME-based applications. There are several threads on the QIIME forum discussing such problems with fastq data and how to deal with them. I finally wrote a filter into the strip_primers script when I realized why I was having such problems. It is unclear why this happens, but some kind of chimeric product is my guess as to what such sequences represent. Alternatively, I think maybe incomplete cluster turnaround during sequencing could be to blame. That there are about 5 times as many empty records associated with the 16S product I would assume has to do with the size of the PCR products (~253 bp for v4, 290 bp and larger for ITS2) relative to the lengths of the reads (301 bp for this run). 
 
-
-***Next revision start here***  
 **Check results of primer removal by generating length histograms of fastqs**  
 
-In the last output you may also have noticed where it says, "Zero empty fastq records found". In a previous version of this script which utilized fastq-mcf for primer/adapter removal, I would sometimes wind up with fastq entries where there should be a sequence and associated qual scores, but there was none. There was the header and the interleaving "+" character on the third line, but no bases or quals. The first time I saw this it was just 5 reads, so I used grep to identify the offending fastq headers and manually removed them from the reads. The next time I saw this it was many many thousands and I had to write a portion into my script to filter the empty records while keeping everything in phase (reads within sets of fastq files must be in the same order). I recently (late June, 2016) rewrote the strip_primers to use cutadapt instead of fastq-mcf and have not had any empty records, though I do see reads that are very short, which is part of the reason it is useful to perform the next step, inspecting the distribution of read lengths following primer removal.
+You just saw that some fastq records are left empty following primer removal. This means there are likely a large range of sequence lengths remaining. It is therefore useful to perform the next step, inspecting the distribution of read lengths following primer removal.
 
 First, list the current contents of the raw_data directory:  
 
@@ -103,8 +102,8 @@ First, list the current contents of the raw_data directory:
 
 This shows the new directories where the strip_primers output resides. Navigate into these directories (I have two terminal windows open that I am working from, one for each locus):  
 
-    cd strip_primers_out_515Frc-806Rrc/  
-    cd strip_primers_out_5.8S_Funrc-ITS4_Funrc/  
+    cd strip_primers_out_515Frc-806Rrc_3prime/  
+    cd strip_primers_out_5.8S_Funrc-ITS4_Funrc_3prime/  
 
 And list the contents of those directories (only showing 16S, but you should do it for both):  
 
@@ -115,10 +114,51 @@ You can see a log file there, which you should inspect. It has a bunch of lines 
 
 Use cat to view the log file (adjust command to your own file name):  
 
-    cat log_strip_primers_20160708_0633PM.txt  
+    cat log_strip_primers_20160709_0258PM.txt  
+
+Here is the top of the cutadapt-specific output for the 16S:  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut17.png)  
+
+This summary tells you that around 7 million reads of the total (~20 million) contain 16S sequence and were properly trimmed. Keep in mind that we are expecting all the 16S products that were properly produced to be trimmed, while only some of the ITS sequences will be trimmed.  
+
+Scroll down a bit and you see a warning message telling you your adapter sequence may be incomplete. This is normal because we are working with amplicon data which use primers that anneal to evolutionarily conserved regions of the ribosomal gene. You can ignore this warning.
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut18.png)  
+
+Scroll down some more and you will get into the length of trimmed sequences from each read. Since the 16S product should be about 253 bp, and the sequencing run was 2x300bp (2x301 technically), we should expect a peak at 48 bp for the length trimmed here.
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut19.png)  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut20.png)  
+
+And that is exactly what we see.  
+
+Scroll down further and you will see the 9259 reads where 301 bases were removed, generating those empty records.  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut21.png)  
+
+Now let's make some length histograms to visualize the entire file rather than just those which were trimmed by cutadapt. In each strip_primers_out directory, I will run the following commands:  
+
+    fastq_length_histogram.sh read1.noprimers.fastq  
+    fastq_length_histogram.sh read2.noprimers.fastq  
+
+These commands result in the following output:  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut22.png)  
+
+The output file has some preceding spaces in it to make it easier to read on the command line. The first column is the count for the read length, listed in the second column. For clarity here I want to make a plot in LibreOffice. I will use sed and a regular expression to make the file parse properly during import to the spreadsheet:  
+
+    sed -i "s/^\s\+//g" histogram.read1.noprimers.fastq.txt  
+
+I can now open the file in LibreOffice and construct a column chart.
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut23.png)  
+
+This shows a peak at 253 (right where I expect) for 16S sequences. There is another peak at 301 where nothing was trimmed. Even though we know there is a range of sizes remaining, the majority fall to the baseline and are not visible here.  
+
+Using cat to view the histogram file (only showing read1 here):  
+
+    cat histogram.read1.noprimers.fastq.txt  
+
+You can easily find the 253bp peak in the 16S data:  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut24.png)  
+
 
 
 *Will continue wiki construction soon! (7/9/16)*  
-
 
 
