@@ -83,7 +83,19 @@ The end of the output gives me runtime for each data set. This is often importan
 *ITS:*  
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut14.png)  
 
+The times are about equivalent, reassuring me that the loci are distributed proportionally across the run (~50% 16S or ITS). The ITS ran a little longer implying greater depth, but the primer sequences were longer, so maybe that incurred additional computational time. Close enough, I am happy with this result and moving on.  
+
 **Check results of primer removal by generating length histograms of fastqs**  
+
+In the last output you may also have noticed where it says, "Zero empty fastq records found". In a previous version of this script which utilized fastq-mcf for primer/adapter removal, I would sometimes wind up with fastq entries where there should be a sequence and associated qual scores, but there was none. There was the header and the interleaving "+" character on the third line, but no bases or quals. The first time I saw this it was just 5 reads, so I used grep to identify the offending fastq headers and manually removed them from the reads. The next time I saw this it was many many thousands and I had to write a portion into my script to filter the empty records while keeping everything in phase (reads within sets of fastq files must be in the same order). I recently (late June, 2016) rewrote the strip_primers to use cutadapt instead of fastq-mcf and have not had any empty records, though I do see reads that are very short, which is part of the reason it is useful to perform the next step, inspecting the distribution of read lengths following primer removal.
+
+First, list the current contents of the raw_data directory:  
+
+    ls -l  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut15.png)  
+
+
+
 
 
 
