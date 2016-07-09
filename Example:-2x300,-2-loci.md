@@ -1,6 +1,6 @@
 # Example: 2x300 sequencing, 2 loci on the same run (16S and ITS2)  
 
-***Wiki in progress 7/8/16***  
+***Wiki in progress 7/8-9/16***  
 
 Here is an example analysis from start to finish. A colleague agreed to let me post the analysis I am doing for him as I work through it here, so it represents real data we hope to one day publish. This analysis encompasses 45 samples from a total of 192 on the run. The other samples belonged to other users who requested the same loci and sequencing mode, but are not of interest to us here. Every sample on the run was sequenced for both 16S V4 (515F-806R) and ITS2 (5.8S_fun-ITS4_Fun). Sequencing was carried out on an Illumina MiSeq running in 2x300 mode. 2x300 sequencing uses MiSeq v3 chemistry compared to 2x250 or 2x150 runs which use v2 chemistry. v3 runs allow for imaging of more of the flowcell surface which results in more reads which is useful when you have many samples, or if you are doubling up your loci. However, 300 base reads are longer than the 16S v4 product (~253bp primer to primer), so we will want to take care to remove 3' primer sequences and use reads that are appropriately sized. This run used separate sequencing primers specific to each locus so the start of each read is just beyond the 5' primer. As well, this run used single-indexing so we may encounter higher levels of PhiX contamination and/or sample cross-talk.  
 
@@ -87,9 +87,20 @@ And then removing ITS2 primers as well (exact same command as for 16S):
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut12.png)  
 
+The end of the output gives me runtime for each data set. This is often important information to know if you are requesting resources on a computing resource (such as Monsoon at NAU). Here we see the 16S ran for about 45 minutes while the ITS ran for about 51 minutes:  
+
+*16S:*  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut13.png)  
+
+*ITS:*  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut14.png)  
+
 **Check results of primer removal by generating length histograms of fastqs**  
 
-*Will continue wiki construction soon! (7/8/16)*  
+
+
+
+*Will continue wiki construction soon! (7/9/16)*  
 
 
 
