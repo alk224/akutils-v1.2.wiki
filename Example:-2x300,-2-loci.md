@@ -397,8 +397,8 @@ The queue now shows both jobs present, the 16S job running, and the ITS job wait
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut56.png)  
 
+These jobs will probably run well into the evening. Task Spooler will let me know when they finish and will handle execution of the queue. I can come back to this in the morning.  
 
 
-
-*Will continue wiki construction soon! (7/12/16)*  
+*Will continue wiki construction soon! (7/13/16)*  
 
