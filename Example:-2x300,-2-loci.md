@@ -367,7 +367,7 @@ When ready to process data, each of my processing directories appear like so:
 
 **Pick OTUs command:**  
 
-Since I am working on a stand-alone workstation, I could enter commands one at a time, or limit processor consumption to run them simultaneously. But this isn't efficient. If working on a cluster, the resource scheduler would take care of allocating enough CPU and RAM resources to your job. Since I used the [akutils_ubuntu_installer](https://github.com/alk224/akutils_ubuntu_installer) I have Task Spooler installed which can handle a command queue. To simply issue the command to begin processing the 16S data, I would do the following:  
+Since I am working on a stand-alone workstation, I could enter commands one at a time, or limit processor consumption to run them simultaneously. But this isn't efficient. If working on a cluster, the resource scheduler would take care of allocating enough CPU and RAM resources to your job. Since I used the [akutils_ubuntu_installer](https://github.com/alk224/akutils_ubuntu_installer) I have [Task Spooler](http://vicerveza.homeunix.net/~viric/soft/ts/) installed which can handle a command queue. To simply issue the command to begin processing the 16S data, I would do the following:  
 
     akutils pick_otus 16S  
 
