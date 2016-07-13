@@ -274,7 +274,7 @@ This output indicates all reads were retained, and we can move ahead with analys
 
 **Pick OTUs workflow (akutils pick_otus)**
 
-These data are finally ready for processing. Navigate back up to the top of your directory (above raw_data) and make new directories in which to process your data:  
+These data are almost ready for processing. Navigate back up to the top of your directory (above raw_data) and make new directories in which to process your data:  
 
     mkdir 16S_processing  
     mkdir ITS_processing  
@@ -365,7 +365,37 @@ When ready to process data, each of my processing directories appear like so:
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut49.png)  
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut50.png)  
 
+**Pick OTUs command:**  
 
+Since I am working on a stand-alone workstation, I could enter commands one at a time, or limit processor consumption to run them simultaneously. But this isn't efficient. If working on a cluster, the resource scheduler would take care of allocating enough CPU and RAM resources to your job. Since I used the [akutils_ubuntu_installer](https://github.com/alk224/akutils_ubuntu_installer) I have Task Spooler installed which can handle a command queue. To simply issue the command to begin processing the 16S data, I would do the following:  
+
+    akutils pick_otus 16S  
+
+To run this command with Task Spooler, I will add some bits to the beginning of the command. The -m flag tells Task Spooler to email me when the job completes (or exits for whatever reason), and the -L flag labels my job with the subsequent string. The akutils command then comes last:  
+
+    ts -m -L MG_16S_otus akutils pick_otus 16S  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut53.png)  
+
+The output tells me this is job 0. I can monitor progress with the -c flag, specifying the job number:  
+
+    ts -c 0  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut54.png)  
+
+From my ITS processing directory I can check on the status of the queue:  
+
+    ts  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut55.png)  
+
+You can see there is just one job running, and the queue is set to run one job at a time (run=1/1). I will now queue the ITS data:  
+
+    ts -m -L MG_ITS_otus akutils pick_otus ITS  
+
+The queue now shows both jobs present, the 16S job running, and the ITS job waiting:  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut56.png)  
 
 
 
