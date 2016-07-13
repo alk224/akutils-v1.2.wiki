@@ -184,31 +184,27 @@ Repeat for ITS data:
 Output:  
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut27.png)  
 
+Everything finished without issue. Note the percent contamination is similar. The ITS took longer to process. Once demultiplexed, it has more sequence per read remaining than the 16S, and read mapping takes time. This result is good and I will continue.  
+
+**Read joining:**  
+Some people are very particular about their read joining. There are several options available, but I have been using fastq-join for several years now and continue to be happy with it. You need to be careful, but not to careful. Fastq-join has two major options available for adjustment: percent mismatch (-p) and minimum overlap (-m) ([fastq-join wiki page](https://code.google.com/archive/p/ea-utils/wikis/FastqJoin.wiki)). I want an adequate overlap before allowing pairs to merge (30 bases is my arbitrary standard), and I allow up to 30% mismatch. This sounds high, but trust me it works. I ran a bunch of benchmarking and found that overly stringent merging yielded similar results to overly lax settings (-p at 0 or 1 gives output like -p at 60-99). I got about the same result if I allowed -p from 5 to 45. -p 30 allows most of your data to merge without incurring serious mismatch issues which would manifest as sequences slightly longer than anticipated.  
+
+Here is a slide I made to help convince people I know what I am talking about with regard to percent mismatch and fastq-join:  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut28.png)  
+
+So navigate into the phix_filtered output directories and call the usage:  
+
+    cd phix_filtered_16S  
+    cd phix_filtered_ITS  
+    akutils join_paired_reads  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut29.png)  
+
+And issue the command (same for either locus). My indexes are 12 base Golay codes here:  
+
+    akutils join_paired_reads index.phixfiltered.fastq read1.phixfiltered.fastq read2.phixfiltered.fastq 12 -m 30 -p 30  
 
 
-#
-#
-#
-
-**Edit this part**  
-**Filter sequences by length:**  
-
-We will use the [filter_fastq_by_length.sh](https://github.com/alk224/akutils-v1.2/wiki/filter_fastq_by_length.sh) command to extract the 16S reads based on length, and to exclude most shorter reads from the ITS data. *Depending on the size of your files, this command may require a surprising amount of RAM (~5-80GB)*.  
-
-*16S*  
-For 16S, we will extract the expected size (253) +/- 3 bases (250-256). Based on the above output, I would expect this to recover a bit over 6 million reads, virtually all of which will represent 16S data.  
-
-    filter_fastq_by_length.sh 4 250 256 read1.noprimers.fastq read2.noprimers.fastq index1.noprimers.fastq  
-
-
-*ITS*  
-For ITS, we will keep everything 275 bases and longer (275-301). It is important to note that this will not exclude the 16S reads yet, but they will be removed during the PhiX filtering step (next) which demultiplexes the data in order to account for only PhiX which would otherwise have demultiplexed with your data. I would also note that size filtering is not strictly necessary for the fungal data and there would likely be no problem moving forward to PhiX filtering. The 16S data benefits at this step by removing non-target sequence. In both cases, this step will affect the calculation of PhiX infiltration, though the ITS will be less affected than the 16S because we are retaining most of the data for ITS (~20 million reads) while the 16S data has been reduced to about 6.5 million reads of about the correct length.  
-
-    filter_fastq_by_length.sh 4 275 301 read1.noprimers.fastq read2.noprimers.fastq index1.noprimers.fastq  
-
-
-**Remove PhiX contamination**  
-Let me reiterate that the PhiX contamination levels as measured by the phix_filtering script will be inaccurate (under-quantifying) because of the length filtering in the previous step. If you need to know the actual PhiX contamination level, do this on the raw data directly.  
 
 
 *Will continue wiki construction soon! (7/12/16)*  
