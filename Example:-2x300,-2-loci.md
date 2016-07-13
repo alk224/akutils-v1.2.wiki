@@ -200,7 +200,7 @@ So navigate into the phix_filtered output directories and call the usage:
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut29.png)  
 
-And issue the command (same for either locus). My indexes are 12 base Golay codes here:  
+And issue the command (same for either locus). My indexes are 12 base Golay codes:  
 
     akutils join_paired_reads index.phixfiltered.fastq read1.phixfiltered.fastq read2.phixfiltered.fastq 12 -m 30 -p 30  
 
@@ -221,6 +221,23 @@ And find the relevant lines (16S):
 
 ITS result:
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut33.png)  
+
+**Examine join results with length histogram**  
+Navigate into your join_paired_reads_out directories (within the phix_filtered out for each locus) and produce a length histogram for the resulting read file (rd.fq):  
+
+    cd join_paired_reads_out  
+    fastq_length_histogram.sh rd.fq  
+
+Now use cat to print it out in a terminal, or maybe use the sed command from before to allow for import into a spreadsheet for graphing. Graphing is more useful for ITS which is size polymorphic than 16S. Here are plots for comparison.  
+
+*16S text output:*  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut34.png)  
+
+*16S:*  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut35.png)  
+
+*ITS:*  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut36.png) 
 
 
 *Will continue wiki construction soon! (7/12/16)*  
