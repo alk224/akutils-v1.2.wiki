@@ -233,11 +233,67 @@ Now use cat to print it out in a terminal, or maybe use the sed command from bef
 *16S text output:*  
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut34.png)  
 
-*16S:*  
+*16S (only showing 200-300 bases):*  
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut35.png)  
 
+*ITS (only showing 290-475 bases):*  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut36.png)  
+
+The 16S peak at 253 bases is obvious with a little bit of drift resulting in a few hundred thousand reads at 251, 252, and 254 bases. The ITS data has substantial peaks ranging from about 300 to 466 bases (from examining text output). We will exclude all other sizes by [filtering the fastq output by length](https://github.com/alk224/akutils-v1.2/wiki/filter_fastq_by_length.sh).  
+
+*16S:*  
+
+    filter_fastq_by_length.sh 3 251 254 rd.fq idx.fq  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut37.png)  
+
 *ITS:*  
-![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut36.png) 
+
+    filter_fastq_by_length.sh 3 300 466 rd.fq idx.fq  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut38.png)  
+
+The last thing to do is to generate fastqc plots for the size-filtered output and trim them to a uniform length for processing.  
+
+    fastqc rd.251-254.fq  
+    fastqc rd.300-466.fq  
+
+*16S*  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut41.png)  
+The 16S results look great, and the remaining variation in size (251-254) is within 5%, so no need to do any more trimming.
+
+*ITS*  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut42.png)  
+
+
+
+
+
+**Pick OTUs workflow (akutils pick_otus)**
+
+These data are finally ready for processing. Navigate back up to the top of your directory (above raw_data) and make new directories in which to process your data:  
+
+    mkdir 16S_processing  
+    mkdir ITS_processing  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut39.png)  
+
+Copy your appropriate map file into each processing directory along with the joined, size-filtered read and index files. Rename your read and index files in the process to rd.fq and idx.fq (naming convention for akutils pick_otus workflow):  
+
+    cp raw_data/map.16S.txt ./16S_processing/  
+    cp raw_data/map.ITS.txt ./ITS_processing/  
+    cp raw_data/phix_filtered_16S/join_paired_reads_out/rd.251-254.fq ./16S_processing/rd.fq  
+    cp raw_data/phix_filtered_16S/join_paired_reads_out/idx.251-254.fq ./16S_processing/idx.fq  
+    cp raw_data/phix_filtered_ITS/join_paired_reads_out/rd.300-466.fq ./ITS_processing/rd.fq  
+    cp raw_data/phix_filtered_ITS/join_paired_reads_out/idx.300-466.fq ./ITS_processing/idx.fq  
+
+These directories now contain three files each:  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut40.png)  
+
+Before processing, I want to have an appropriately set up akutils config file in each directory, and I will be using a parameter file to control the distance threshold with Swarm. I also want to do the split_libraries_fastq.py step manually for the ITS data rather than allow the pick_otus script to handle it. The reason is the sequencing orientation (LSU to 5.8S direction)
+
+
 
 
 *Will continue wiki construction soon! (7/12/16)*  
