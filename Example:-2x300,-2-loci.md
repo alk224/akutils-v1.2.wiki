@@ -163,7 +163,7 @@ The ITS data is less affected by trimming because we expect the product sizes to
 
 This step removes PhiX from your data, quantifying the amount that demultiplexes with your samples, and reduces your raw data to only what is represented in your mapping files (sample-specific data only). This will reduce the size of your data files such that if you need to filter on size, it won't take up too much RAM.  
 
-I am going to navigate into the raw_data directory and build new output directories for each mapping file. When I am ready to remove the PhiX, the first step is to call the usage.  
+I am going to navigate into the raw_data directory and build new output directories for each mapping file. When ready to remove the PhiX, the first step is to call the usage.  
 
     akutils phix_filtering  
 
@@ -173,14 +173,22 @@ Then issue the command:
 
     akutils phix_filtering phix_filtered_16S map.16S.txt strip_primers_out_515Frc-806Rrc_3prime/index1.noprimers.fastq strip_primers_out_515Frc-806Rrc_3prime/read1.noprimers.fastq strip_primers_out_515Frc-806Rrc_3prime/read2.noprimers.fastq  
 
+Output:  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut26.png)  
+
+
 Repeat for ITS data:  
 
     phix_filtering phix_filtered_ITS map.ITS.txt strip_primers_out_ITS4_Funrc-5.8S_Funrc_3prime/index1.noprimers.fastq strip_primers_out_ITS4_Funrc-5.8S_Funrc_3prime/read1.noprimers.fastq strip_primers_out_ITS4_Funrc-5.8S_Funrc_3prime/read2.noprimers.fastq  
 
+Output:  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut27.png)  
 
 
 
-
+#
+#
+#
 
 **Edit this part**  
 **Filter sequences by length:**  
