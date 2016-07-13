@@ -336,19 +336,8 @@ When done, my ITS split_libraries directory appears thusly:
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut48.png)  
 
-And each of my processing directories appears like so:  
-
-![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut49.png)  
-![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut50.png)  
-
-
-
-
-
-
-
 *Parameter file construction:*  
-For this I use nano. I will use Swarm for OTU picking, but I wish to lower the distance threshold (resolution) to 4 (based on my own benchmarking). Open nano like this:  
+For this I use nano. I will use Swarm for OTU picking, but I wish to lower the distance threshold (resolution) to 4 (based on my own benchmarking). Open nano like this (from within a processing directory):  
 
     nano parameter_file.txt  
 
@@ -362,7 +351,20 @@ We want to process 16S and ITS both this way, so copy the parameter file to the 
 
 *akutils config files:*  
 These will be specific to each locus. Mainly with regard to database files (Greengenes for 16S, UNITE for ITS). I will use Swarm for OTU picking and BLAST for taxonomy assignment. I will dereplicate sequences on the first 100 bases (again, based on my own benchmarking and manual assessment of differences within typical conspecific sequences).
+
+My config files contain the following:  
+
+*16S:*  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut51.png)  
+
+*ITS:*  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut52.png)  
   
+When ready to process data, each of my processing directories appear like so:  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut49.png)  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut50.png)  
+
 
 
 
