@@ -173,11 +173,16 @@ Then issue the command:
 
     akutils phix_filtering phix_filtered_16S map.16S.txt strip_primers_out_515Frc-806Rrc_3prime/index1.noprimers.fastq strip_primers_out_515Frc-806Rrc_3prime/read1.noprimers.fastq strip_primers_out_515Frc-806Rrc_3prime/read2.noprimers.fastq  
 
+Repeat for ITS data:  
+
+    phix_filtering phix_filtered_ITS map.ITS.txt strip_primers_out_ITS4_Funrc-5.8S_Funrc_3prime/index1.noprimers.fastq strip_primers_out_ITS4_Funrc-5.8S_Funrc_3prime/read1.noprimers.fastq strip_primers_out_ITS4_Funrc-5.8S_Funrc_3prime/read2.noprimers.fastq  
 
 
 
 
-**Edit this part**
+
+
+**Edit this part**  
 **Filter sequences by length:**  
 
 We will use the [filter_fastq_by_length.sh](https://github.com/alk224/akutils-v1.2/wiki/filter_fastq_by_length.sh) command to extract the 16S reads based on length, and to exclude most shorter reads from the ITS data. *Depending on the size of your files, this command may require a surprising amount of RAM (~5-80GB)*.  
