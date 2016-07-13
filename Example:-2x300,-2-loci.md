@@ -1,6 +1,6 @@
 # Example: 2x300 sequencing, 2 loci on the same run (16S and ITS2)  
 
-***Wiki in progress 7/8-9/16***  
+***Wiki in progress 7/8-15/16***  
 
 Here is an example analysis from start to finish. A colleague agreed to let me post the analysis I am doing for him as I work through it here, so it represents real data we hope to one day publish. This analysis encompasses 45 samples from a total of 192 on the run. The other samples belonged to other users who requested the same loci and sequencing mode, but are not of interest to us here. Every sample on the run was sequenced for both 16S V4 (515F-806R) and ITS2 (5.8S_fun-ITS4_Fun). Sequencing was carried out on an Illumina MiSeq running in 2x300 mode. 2x300 sequencing uses MiSeq v3 chemistry compared to 2x250 or 2x150 runs which use v2 chemistry. v3 runs allow for imaging of more of the flowcell surface which results in more reads which is useful when you have many samples, or if you are doubling up your loci. However, 300 base reads are longer than the 16S v4 product (~253bp primer to primer), so we will want to take care to remove 3' primer sequences and use reads that are appropriately sized. This run used separate sequencing primers specific to each locus so the start of each read is just beyond the 5' primer. As well, this run used single-indexing so we may encounter higher levels of PhiX contamination and/or sample cross-talk.  
 
@@ -157,8 +157,47 @@ Using cat to view the histogram file (only showing read1 here):
 You can easily find the 253bp peak in the 16S data:  
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut24.png)  
 
+The ITS data is less affected by trimming because we expect the product sizes to be closer to 300 bases minimum (more like 320 or 330 with these primers). I just need to know that I have made an effort to remove the primers from the ITS data before moving on.  
+
+**Remove PhiX contamination:**  
+
+This step removes PhiX from your data, quantifying the amount that demultiplexes with your samples, and reduces your raw data to only what is represented in your mapping files (sample-specific data only). This will reduce the size of your data files such that if you need to filter on size, it won't take up too much RAM.  
+
+I am going to navigate into the raw_data directory and build new output directories for each mapping file. When I am ready to remove the PhiX, the first step is to call the usage.  
+
+    akutils phix_filtering  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut25.png)  
+
+Then issue the command:  
+
+    akutils phix_filtering phix_filtered_16S map.16S.txt strip_primers_out_515Frc-806Rrc_3prime/index1.noprimers.fastq strip_primers_out_515Frc-806Rrc_3prime/read1.noprimers.fastq strip_primers_out_515Frc-806Rrc_3prime/read2.noprimers.fastq  
 
 
-*Will continue wiki construction soon! (7/9/16)*  
+
+
+
+**Edit this part**
+**Filter sequences by length:**  
+
+We will use the [filter_fastq_by_length.sh](https://github.com/alk224/akutils-v1.2/wiki/filter_fastq_by_length.sh) command to extract the 16S reads based on length, and to exclude most shorter reads from the ITS data. *Depending on the size of your files, this command may require a surprising amount of RAM (~5-80GB)*.  
+
+*16S*  
+For 16S, we will extract the expected size (253) +/- 3 bases (250-256). Based on the above output, I would expect this to recover a bit over 6 million reads, virtually all of which will represent 16S data.  
+
+    filter_fastq_by_length.sh 4 250 256 read1.noprimers.fastq read2.noprimers.fastq index1.noprimers.fastq  
+
+
+*ITS*  
+For ITS, we will keep everything 275 bases and longer (275-301). It is important to note that this will not exclude the 16S reads yet, but they will be removed during the PhiX filtering step (next) which demultiplexes the data in order to account for only PhiX which would otherwise have demultiplexed with your data. I would also note that size filtering is not strictly necessary for the fungal data and there would likely be no problem moving forward to PhiX filtering. The 16S data benefits at this step by removing non-target sequence. In both cases, this step will affect the calculation of PhiX infiltration, though the ITS will be less affected than the 16S because we are retaining most of the data for ITS (~20 million reads) while the 16S data has been reduced to about 6.5 million reads of about the correct length.  
+
+    filter_fastq_by_length.sh 4 275 301 read1.noprimers.fastq read2.noprimers.fastq index1.noprimers.fastq  
+
+
+**Remove PhiX contamination**  
+Let me reiterate that the PhiX contamination levels as measured by the phix_filtering script will be inaccurate (under-quantifying) because of the length filtering in the previous step. If you need to know the actual PhiX contamination level, do this on the raw data directly.  
+
+
+*Will continue wiki construction soon! (7/12/16)*  
 
 
