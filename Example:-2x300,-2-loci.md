@@ -258,16 +258,19 @@ The last thing to do is to generate fastqc plots for the size-filtered output an
     fastqc rd.251-254.fq  
     fastqc rd.300-466.fq  
 
-*16S*  
+*16S:*  
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut41.png)  
 The 16S results look great, and the remaining variation in size (251-254) is within 5%, so no need to do any more trimming.
 
-*ITS*  
+*ITS:*  
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut42.png)  
+The shortest ITS reads are 300 bases, though the quality holds above q20 to about 450bp (scroll up to see the quality improvement realized by read joining and other pre-processing steps over the raw data). Nonetheless, we need to trim these reads uniformly to 300 bases before continuing. For this we will use [fastq-mcf from ea-utils](https://code.google.com/archive/p/ea-utils/wikis/FastqMcf.wiki):  
 
+  fastq-mcf -0 -l 300 -L 300 n/a rd.300-466.fq -o rd.300.fq  
 
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut43.png)  
 
-
+This output indicates all reads were retained, and we can move ahead with analysis.
 
 **Pick OTUs workflow (akutils pick_otus)**
 
@@ -284,18 +287,64 @@ Copy your appropriate map file into each processing directory along with the joi
     cp raw_data/map.ITS.txt ./ITS_processing/  
     cp raw_data/phix_filtered_16S/join_paired_reads_out/rd.251-254.fq ./16S_processing/rd.fq  
     cp raw_data/phix_filtered_16S/join_paired_reads_out/idx.251-254.fq ./16S_processing/idx.fq  
-    cp raw_data/phix_filtered_ITS/join_paired_reads_out/rd.300-466.fq ./ITS_processing/rd.fq  
+    cp raw_data/phix_filtered_ITS/join_paired_reads_out/rd.300.fq ./ITS_processing/rd.fq  
     cp raw_data/phix_filtered_ITS/join_paired_reads_out/idx.300-466.fq ./ITS_processing/idx.fq  
 
 These directories now contain three files each:  
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut40.png)  
 
-Before processing, I want to have an appropriately set up akutils config file in each directory, and I will be using a parameter file to control the distance threshold with Swarm. I also want to do the split_libraries_fastq.py step manually for the ITS data rather than allow the pick_otus script to handle it. The reason is the sequencing orientation (LSU to 5.8S direction)
+Before processing, I want to have an appropriately set up akutils config file in each directory, and I will be using a parameter file to control the distance threshold with Swarm. I also want to do the split_libraries_fastq.py step manually for the ITS data rather than allow the pick_otus script to handle it. The reason is the sequencing orientation (LSU to 5.8S direction) relative to database files (UNITE) and Hmmer profiles for ITSx.  
+
+I will get this started before doing my akutils config and parameter files.  
+
+    split_libraries_fastq.py -i rd.fq -b idx.fq -o split_libraries -m map.ITS.txt -q 19 -p 0.95 -r 0  
+
+This produces output in a directory called "split_libraries" (important for proper akutils function). The reads must contain no bases below q20 after quality trimming, and any trimmed reads must be 95% of the original length in order to be retained. When the command finishes, I immediately want to examine the log:  
+
+    cat split_libraries/split_library_log.txt  
+
+I am interested in the top of this which tells how many sequences were input and how many were discarded for various reasons:  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut45.png)  
+
+This output shows I am still losing over 50% of my reads to quality filtering (too short after truncation). I will run another fastqc on the rd.fq file to get a better idea of the quality across the reads:  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut46.png)  
+
+The last 4 box and whiskers seem to have lower quality. I will trim these reads once more to 250 bases, rename to output, and rerun the split_libraries_fastq.py command:  
+
+    fastq-mcf -0 -l 250 -L 250 n/a rd.fq -o rd.250.fqCommand Line: -0 -l 250 -L 250 n/a rd.fq -o rd.250.fq  
+    mv rd.250.fq rd.fq  
+    rm -r split_libraries/  
+    split_libraries_fastq.py -i rd.fq -b idx.fq -o split_libraries -m map.ITS.txt -q 19 -p 0.95 -r 0  
+
+And the top of the log shows:  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut47.png)  
+
+    
+
+*Parameter file construction:*  
+For this I use nano. I will use Swarm for OTU picking, but I wish to lower the distance threshold (resolution) to 4 (based on my own benchmarking). Open nano like this:  
+
+    nano parameter_file.txt  
+
+Add the following text and save the file:  
+
+    pick_otus:swarm_resolution 4  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut44.png)  
+
+We want to process 16S and ITS both this way, so copy the parameter file to the ITS directory as well.  
+
+*akutils config files:*  
+These will be specific to each locus. Mainly with regard to database files (Greengenes for 16S, UNITE for ITS). I will use Swarm for OTU picking and BLAST for taxonomy assignment. I will dereplicate sequences on the first 100 bases (again, based on my own benchmarking and manual assessment of differences within typical conspecific sequences).
+  
+
 
 
 
 
 *Will continue wiki construction soon! (7/12/16)*  
-
 
