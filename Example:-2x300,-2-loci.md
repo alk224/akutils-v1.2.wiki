@@ -323,7 +323,29 @@ And the top of the log shows:
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut47.png)  
 
-    
+Removing those last 50 bases allowed an improved return of only about 130,000 extra reads. I will still get adequate taxonomic depth with 250 bases, but I'd rather not lose any additional resolution by removing more sequence information just to get my read counts up from here. You may find it useful to play around with your data in this way if you need to get your read counts up for some reason and are losing a lot to quality filtering.  
+
+Recall that the ITS data was sequenced in reverse orientation to the database files. I will use adjust_seq_orientation.py from QIIME to reverse complement my demultiplexed reads. If I had done this prior to split_libraries_fastq.py, the quality filtering would have started at the ratty 3' end and I would have lost many more reads. I will use "-r" to avoid renaming the fasta headers, and then rename each file so that akutils will find the correct output when processing begins.  
+
+    cd split_libraries/  
+    adjust_seq_orientation.py -r -i seqs.fna  
+    mv seqs.fna seqs_original_orientation.fna  
+    mv seqs_rc.fna seqs.fna  
+
+When done, my ITS split_libraries directory appears thusly:  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut48.png)  
+
+And each of my processing directories appears like so:  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut49.png)  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut50.png)  
+
+
+
+
+
+
 
 *Parameter file construction:*  
 For this I use nano. I will use Swarm for OTU picking, but I wish to lower the distance threshold (resolution) to 4 (based on my own benchmarking). Open nano like this:  
