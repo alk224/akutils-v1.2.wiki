@@ -266,7 +266,7 @@ The 16S results look great, and the remaining variation in size (251-254) is wit
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut42.png)  
 The shortest ITS reads are 300 bases, though the quality holds above q20 to about 450bp (scroll up to see the quality improvement realized by read joining and other pre-processing steps over the raw data). Nonetheless, we need to trim these reads uniformly to 300 bases before continuing. For this we will use [fastq-mcf from ea-utils](https://code.google.com/archive/p/ea-utils/wikis/FastqMcf.wiki):  
 
-  fastq-mcf -0 -l 300 -L 300 n/a rd.300-466.fq -o rd.300.fq  
+    fastq-mcf -0 -l 300 -L 300 n/a rd.300-466.fq -o rd.300.fq  
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut43.png)  
 
