@@ -25,4 +25,8 @@ Filter a single read only to contain reads between 250bp and 255bp:
 
 Filter paired end reads with a single index read:
 
-    filter_fastq_by_length.sh 4 250 255 read1.fastq read2.fastq index1.fastq
+    filter_fastq_by_length.sh 4 250 255 read1.fastq read2.fastq index1.fastq  
+
+**Memory usage**  
+
+This script can consume a lot of RAM. In one test, this script required ~80GB RAM while size selecting from 20 million 2x300 reads (two read files and one index file). Please plan accordingly.  
