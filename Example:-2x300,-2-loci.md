@@ -187,7 +187,7 @@ Output:
 Everything finished without issue. Note the percent contamination is similar. The ITS took longer to process. Once demultiplexed, it has more sequence per read remaining than the 16S, and read mapping takes time. This result is good and I will continue.  
 
 **Read joining:**  
-Some people are very particular about their read joining. There are several options available, but I have been using fastq-join for several years now and continue to be happy with it. You need to be careful, but not to careful. Fastq-join has two major options available for adjustment: percent mismatch (-p) and minimum overlap (-m) ([fastq-join wiki page](https://code.google.com/archive/p/ea-utils/wikis/FastqJoin.wiki)). I want an adequate overlap before allowing pairs to merge (30 bases is my arbitrary standard), and I allow up to 30% mismatch. This sounds high, but trust me it works. I ran a bunch of benchmarking and found that overly stringent merging yielded similar results to overly lax settings (-p at 0 or 1 gives output like -p at 60-99). I got about the same result if I allowed -p from 5 to 45. -p 30 allows most of your data to merge without incurring serious mismatch issues which would manifest as sequences slightly longer than anticipated.  
+Some people are very particular about their read joining. There are several options available, but I have been using fastq-join for several years now and continue to be happy with it. You need to be careful, but not too careful. Fastq-join has two major options available for adjustment: percent mismatch (-p) and minimum overlap (-m) ([fastq-join wiki page](https://code.google.com/archive/p/ea-utils/wikis/FastqJoin.wiki)). I want an adequate overlap before allowing pairs to merge (30 bases is my arbitrary standard), and I allow up to 30% mismatch. This sounds high, but trust me it works. I ran a bunch of benchmarking and found that overly stringent merging yielded similar results to overly lax settings (-p at 0 or 1 gives output like -p at 60-99). I got about the same result if I allowed -p from 5 to 45. -p 30 allows most of your data to merge without incurring serious mismatch issues which would manifest as sequences slightly longer than anticipated.  
 
 Here is a slide I made to help convince people I know what I am talking about with regard to percent mismatch and fastq-join:  
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut28.png)  
@@ -204,7 +204,23 @@ And issue the command (same for either locus). My indexes are 12 base Golay code
 
     akutils join_paired_reads index.phixfiltered.fastq read1.phixfiltered.fastq read2.phixfiltered.fastq 12 -m 30 -p 30  
 
+Output (16S):  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut30.png)  
 
+(ITS):  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut31.png)  
+
+We want to know how well the read merging went. To do this we need to examine the log, in particular the output from fastq-join that provides information on the amount of success and read length standard deviations.  
+
+First, I cat the log file (specific to my own file):  
+
+    cat join_paired_reads_out/log_join_paired_reads_20160713_0140PM.txt  
+
+And find the relevant lines (16S):  
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut32.png)  
+
+ITS result:
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut33.png)  
 
 
 *Will continue wiki construction soon! (7/12/16)*  
