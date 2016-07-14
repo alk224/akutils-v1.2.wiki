@@ -393,11 +393,34 @@ You can see there is just one job running, and the queue is set to run one job a
 
     ts -m -L MG_ITS_otus akutils pick_otus ITS  
 
-The queue now shows both jobs present, the 16S job running, and the ITS job waiting:  
+The queue now shows both jobs present, the 16S job (job 0) running, and the ITS job (job 1) waiting:  
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut56.png)  
 
 These jobs will probably run well into the evening. Task Spooler will let me know when they finish and will handle execution of the queue. I can come back to this in the morning.  
+
+*Pick OTUs workflow output*  
+In fact, these jobs ran fairly quickly. Here are screenshots of most of the output of the ts commands:  
+
+*16S:*  
+
+    ts -c 0  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut57.png)  
+
+*ITS:*  
+
+    ts -c 1  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut58.png)  
+
+In total, these two workflows only ran about 3.5 hours (16S for ~1 hour, ITS for ~2.5 hours). This speed is largely made possible through the dereplication step (prefix/suffix step). The ITS ran longer due to the ITSx step which does not benefit from dereplication. The 16S had 47,600 OTUs to assign taxonomy to, and this is what consumed the bulk of the "Sequential OTU picking steps" (00h:35m:52). ITS had just 10,481 sequences, and the same section ran just 00h:03:34. If you wanted, you could rerun the workflow using longer dereplication at 150nt and 200nt and see if you get about the same estimate of diversity, however I contend that much of this newly discovered "diversity" is likely sequencing error and in the interest of making conservative estimates based on inferences such as environmental DNA sequencing, I would stick with the 100nt dereplication for now, unless obvious problems arise downstream. It is easy to reconfigure akutils to adjust such parameters if you need to.  
+
+**Alignment and phylogenetic tree construction**  
+
+Now we will proceed with aligning the representative sequences and building a phylogenetic tree. For 16S we will use the "core_set_aligned" alignment template and "lanemask_in_1s_and_0s" lanemask file from Greengenes in concert with the parallelized PyNAST command from 
+
+
 
 
 *Will continue wiki construction soon! (7/13/16)*  
