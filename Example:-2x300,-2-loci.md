@@ -493,7 +493,7 @@ Call usage:
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut67.png)  
 
-Execute against .nwk file in database:  
+Execute against .nwk file in database using the "005 table" from my output OTU tables directory:  
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut68.png)  
 
@@ -519,11 +519,62 @@ You can see my lowest count sample has decreased from 1273 to 577, and the numbe
 
 **Core diversity workflow**  
 
+When I am ready to run diversity analysis, I start with the [mapcats.sh](https://github.com/alk224/akutils-v1.2/wiki/mapcats.sh) command to list off the categories present in the mapping file:  
 
+    mapcats.sh map.16S.txt  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut72.png)  
+
+I am interested in PlantSpecies, SoilType, State, and InvasiveStatus. I will now pass those categories to each [akutils core_diversity](https://github.com/alk224/akutils-v1.2/wiki/akutils-core_diversity) command, allowing 6 CPU cores for each job (16S, ITS, ITS + ghost-tree = 18 cores total). The workflow will automatically find the trees from the align_and_tree step.  
+
+akutils core_diversity usage:  
+
+    akutils core_diversity  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut73.png)  
+
+*16S:*  
+
+    akutils core_diversity swarm_otus_d4/OTU_tables_blast_taxonomy/005_table.biom map.16S.txt PlantSpecies,SoilType,State,InvasiveStatus 6  
+
+To background everything I will execute these commands with Task Spooler. I will set it to allow 3 simultaneous jobs, and then execute everything.  
+
+    ts -S 3  
+
+    ts -m -L MG_16S_cdiv akutils core_diversity swarm_otus_d4/OTU_tables_blast_taxonomy/005_table.biom map.16S.txt PlantSpecies,SoilType,State,InvasiveStatus 6  
+
+I want to see the initial output before I let everything run, so I get the output from Task Spooler (job 4):  
+
+    ts -c 4  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut74.png)  
+
+This depth is pretty low. I'm going to stop this output. Unfortunately there isn't a great way to kill a running job in Task Spooler. I use htop and select processes with the mouse which I kill with "k". I also remove the output directory (multiple times). Eventually, I get an email from Task Spooler that the job is done.
+
+    htop  
+    rm -r swarm_otus_d4/OTU_tables_blast_taxonomy/core_diversity/  
+
+This time I will set the rarefaction depth to 5,000, which will remove three samples from the analysis.  
+
+    akutils configure Rarefaction_depth 5000  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut75.png)  
+
+Now I can re-execute the command as before:  
+
+    ts -m -L MG_16S_cdiv akutils core_diversity swarm_otus_d4/OTU_tables_blast_taxonomy/005_table.biom map.16S.txt PlantSpecies,SoilType,State,InvasiveStatus 6  
+
+View output with ts command:  
+
+    ts -c 5  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut76.png)  
+
+
+*ITS:*  
 
 
 
 
 
 *Will continue wiki construction soon! (7/14/16)*  
-
