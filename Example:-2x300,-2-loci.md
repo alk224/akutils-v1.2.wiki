@@ -416,12 +416,63 @@ In fact, these jobs ran fairly quickly. Here are screenshots of most of the outp
 
 In total, these two workflows only ran about 3.5 hours (16S for ~1 hour, ITS for ~2.5 hours). This speed is largely made possible through the dereplication step (prefix/suffix step). The ITS ran longer due to the ITSx step which does not benefit from dereplication. The 16S had 47,600 OTUs to assign taxonomy to, and this is what consumed the bulk of the "Sequential OTU picking steps" (00h:35m:52). ITS had just 10,481 sequences, and the same section ran just 00h:03:34. If you wanted, you could rerun the workflow using longer dereplication at 150nt and 200nt and see if you get about the same estimate of diversity, however I contend that much of this newly discovered "diversity" is likely sequencing error and in the interest of making conservative estimates based on inferences such as environmental DNA sequencing, I would stick with the 100nt dereplication for now, unless obvious problems arise downstream. It is easy to reconfigure akutils to adjust such parameters if you need to.  
 
+We will move ahead in a minute, but first let's just check the biom table summaries for each data set.  
+
+*16S:*  
+
+    cat swarm_otus_d4/OTU_tables_blast_taxonomy/005_table.summary  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut59.png)  
+
+*ITS:*  
+
+    cat swarm_otus_d4/OTU_tables_blast_taxonomy/005_table.summary  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut60.png)  
+
+These counts look OK. I may dump a couple of the lower counts in the 16S data, but I will move on for now.  
+
 **Alignment and phylogenetic tree construction**  
 
-Now we will proceed with aligning the representative sequences and building a phylogenetic tree. For 16S we will use the "core_set_aligned" alignment template and "lanemask_in_1s_and_0s" lanemask file from Greengenes in concert with the parallelized PyNAST command from 
+Now we will proceed with aligning the representative sequences and building a phylogenetic tree. For 16S we will use the "core_set_aligned" alignment template and "lanemask_in_1s_and_0s" lanemask file from Greengenes in concert with the [parallelized PyNAST command](http://qiime.org/scripts/parallel_align_seqs_pynast.html) from QIIME. For ITS we will use Mafft. For both sets we will use the [make_phylogeny.py](http://qiime.org/scripts/make_phylogeny.html) command in QIIME with default settings (Fasttree). The ITS phylogeny will NOT be valid, but I like to see the result, and it doesn't take much extra time anyway. Later we will run an analysis using Ghost-tree for a more acceptable use of phylogenetic metrics from ITS data. To perform these steps, we can use the [akutils align_and_tree workflow](https://github.com/alk224/akutils-v1.2/wiki/akutils-align_and_tree).  
+
+**Adjust CPU consumption**  
+I want both of these jobs to run simultaneously, so I will limit the amount of CPUs (24 available) to these workflow scripts with a direct adjustment to the config file for each data set.  
+
+    akutils configure CPU_cores 12  
+
+This brings up a dialogue and I accept, and repeat for the ITS config file.  
+
+Then I adjust Task Spooler to allow two jobs to run at once.  
+
+    ts -S 2  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut64.png)  
+
+**akutils align_and_tree workflow**  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut61.png)  
+
+*16S:*  
+
+    akutils align_and_tree 16S swarm_otus_d4/  
+
+*With Task Spooler:*  
+
+    ts -m -L MG_align_16S akutils align_and_tree 16S swarm_otus_d4/  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut62.png)  
+
+*ITS:*  
+
+    akutils align_and_tree other swarm_otus_d4/  
+
+*With Task Spooler:*  
+
+    ts -m -L MG_align_ITS akutils align_and_tree other swarm_otus_d4/  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut63.png)  
 
 
-
-
-*Will continue wiki construction soon! (7/13/16)*  
+*Will continue wiki construction soon! (7/14/16)*  
 
