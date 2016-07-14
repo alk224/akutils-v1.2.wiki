@@ -549,7 +549,7 @@ I want to see the initial output before I let everything run, so I get the outpu
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut74.png)  
 
-This depth is pretty low. I'm going to stop this output. Unfortunately there isn't a great way to kill a running job in Task Spooler. I use htop and select processes with the mouse which I kill with "k". I also remove the output directory (multiple times). Eventually, I get an email from Task Spooler that the job is done.
+This depth is pretty low. I'm going to stop this output. Unfortunately there isn't a great way to kill a running job in Task Spooler. I use htop and select processes with the mouse which I kill with "k". I also remove the output directory (multiple times). Eventually, I get an email from Task Spooler that the job is "done."
 
     htop  
     rm -r swarm_otus_d4/OTU_tables_blast_taxonomy/core_diversity/  
@@ -570,11 +570,46 @@ View output with ts command:
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut76.png)  
 
+Better. On to ITS analysis.  
 
 *ITS:*  
 
+The ITS data didn't have a super low sample, so I will allow the automatic rarefaction depth. First I will execute on the 005_table.biom output, which should automatically locate the tree using the Mafft alignment. Again, I am using Task Spooler in this example. 
 
+    akutils core_diversity swarm_otus_d4/OTU_tables_blast_taxonomy/005_table.biom map.ITS.txt PlantSpecies,SoilType,State,InvasiveStatus 6  
 
+*With Task Spooler commands:*  
+
+    ts -m -L MG_ITS_cdiv akutils core_diversity swarm_otus_d4/OTU_tables_blast_taxonomy/005_table.biom map.ITS.txt PlantSpecies,SoilType,State,InvasiveStatus 6  
+
+And view the output with ts command (job 6).  
+
+    ts -c 6  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut77.png)  
+
+You can see it correctly found the tree file we generated. Since that variable has now been read into the script, I can now modify the config file to point the tree to the ghost-tree file for the alternative output.
+    akutils configure Tree swarm_otus_d4/ghost-tree_output_005_table/005_table_ghost_tree.nwk  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut78.png)  
+
+And now I can execute the core_diversity command using the ghost-tree phylogeny.  
+
+    akutils core_diversity swarm_otus_d4/OTU_tables_blast_taxonomy/005_table_ghost-tree_filtered.biom map.ITS.txt PlantSpecies,SoilType,State,InvasiveStatus 6  
+
+*With Task Spooler commands:*  
+
+    ts -m -L MG_ITS_cdiv_ghosttree akutils core_diversity swarm_otus_d4/OTU_tables_blast_taxonomy/005_table_ghost-tree_filtered.biom map.ITS.txt PlantSpecies,SoilType,State,InvasiveStatus 6  
+
+And view the output with ts command (job 7).  
+
+    ts -c 7  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut79.png)  
+
+The tree we specified has been read into the script, so now we wait until the results are complete.  
+
+**Assessing results**  
 
 
 *Will continue wiki construction soon! (7/14/16)*  
