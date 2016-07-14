@@ -473,6 +473,57 @@ Then I adjust Task Spooler to allow two jobs to run at once.
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut63.png)  
 
+These complete relatively quickly.  
+
+*16S:*  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut65.png)  
+
+*ITS:*  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut66.png)  
+
+ITS ran longer than 16S even though 16S has over 4 times as many sequences to align. PyNAST alignment is fully parallelized, so that speeds things up, but the 16S alignment is also much better quality which limits the amount of time subsequently needed for phylogeny construction.  
+
+**Prepare ITS data for use with Ghost-tree phylogeny**  
+
+[Ghost-tree](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-016-0153-6) ([Ghost-tree repository](https://github.com/JTFouquier/ghost-tree)) is a nifty tool that compares taxonomy strings between UNITE (ITS sequences) and SILVA (18S sequences) databases, extracts "representatives" from SILVA which correspond to your taxonomy assignments from UNITE, and builds a phylogeny which you can then use with your ITS data. I built one and then supplied it along with my formatted ITS2 UNITE sequences in my [QIIME_databases repository](https://github.com/alk224/QIIME_databases). This file in the ITS2 directory (ghost_tree.nwk) will work with any data set for which taxonomy was assigned against the corresponding fasta and taxonomy files in the same directory. However, Ghost-tree limits your analysis to closed-reference OTUs only. In my experience, fungal ITS2 data does not work well with closed-reference OTU picking. To get around this, I wrote a script ([preprocess_otus_for_ghost-tree.sh](https://github.com/alk224/akutils-v1.2/wiki/preprocess_otus_for_ghost-tree.sh)) which renames the OTU designations from *de novo* analyses (e.g., denovo1, denovo2, etc) according to their taxonomic designation just as would be output from a closed-reference analysis. It really is just a simple search and replace function, and it makes all the difference. Before starting any diversity analyses, I will run this script to produce an alternative output. It is very important to note that there will be a loss in sequencing depth by running this script because any OTUs which lack adequate taxonomic assignment to find a Ghost-tree match will be removed.  
+
+Call usage:  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut67.png)  
+
+Execute against .nwk file in database:  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut68.png)  
+
+This shows the alternative output .biom file to be used in conjunction with the alternative tree output. I want to see an OTU table summary so I will summarize any .biom files in the OTU table directory with [biom-summarize_folder.sh](https://github.com/alk224/akutils-v1.2/wiki/biom-summarize_folder.sh).  
+
+    biom-summarize_folder.sh swarm_otus_d4/OTU_tables_blast_taxonomy/  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut69.png)  
+
+And cat the output:  
+
+    cat swarm_otus_d4/OTU_tables_blast_taxonomy/005_table_ghost-tree_filtered.summary  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut70.png)  
+
+Recall the summary from the table we used as input to the "preprocess_for_ghost-tree" script:  
+
+    cat swarm_otus_d4/OTU_tables_blast_taxonomy/005_table.summary  
+
+![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut71.png)  
+
+You can see my lowest count sample has decreased from 1273 to 577, and the number of OTUs decreased from 451 to 383. This isn't too bad, and I note the density increased slightly from 0.185 to 0.190 possibly indicating a "cleaned up" table which could yield better statistical power. On to diversity analyses.  
+
+**Core diversity workflow**  
+
+
+
+
+
+
 
 *Will continue wiki construction soon! (7/14/16)*  
 
