@@ -588,7 +588,8 @@ And view the output with ts command (job 6).
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut77.png)  
 
-You can see it correctly found the tree file we generated. Since that variable has now been read into the script, I can now modify the config file to point the tree to the ghost-tree file for the alternative output.
+You can see it correctly found the tree file we generated. Since that variable has now been read into the script, I can now modify the config file to point the tree to the ghost-tree file for the alternative output.  
+
     akutils configure Tree swarm_otus_d4/ghost-tree_output_005_table/005_table_ghost_tree.nwk  
 
 ![akutils tutorial](https://github.com/alk224/akutils-v1.2/blob/master/img/Example2x300/tut78.png)  
