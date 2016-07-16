@@ -14,9 +14,7 @@ This script takes a QIIME mapping file and a corresponding distance matrix file 
 
 where f1 and f2 are the factors you supply.  
 
-Statistical output will go to a file within the output directory called: Statistical_summary.txt  
-
-PCoA plots with 1 SD data ellipses for axes 1-3 and a set of boxplots are output to a single pdf file called: Permdisp_plots.pdf  
+Statistical output and PCoA plots with 1 SD data ellipses for axes 1-3 and a set of boxplots will go to files within the output directory. 
 
 Requires that vegan library be available in your R installation.  
 
@@ -28,3 +26,6 @@ Requires that vegan library be available in your R installation.
 
     ./2way_permanova_Treatment1_by_Treatment2/Statistical_summary.txt  
     ./2way_permanova_Treatment1_by_Treatment2/Permdisp_plots.txt  
+    ./2way_permanova_Treatment1_by_Treatment2/map.vegan.txt
+    ./2way_permanova_Treatment1_by_Treatment2/dm.vegan.txt
+    ./2way_permanova_Treatment1_by_Treatment2/R-instructions_vegan.txt
