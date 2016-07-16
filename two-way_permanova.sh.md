@@ -14,7 +14,7 @@ This script takes a QIIME mapping file and a corresponding distance matrix file 
 
 where f1 and f2 are the factors you supply.  
 
-All statistical output will go to a file within the output directory called: Statistical_summary.txt  
+Statistical output will go to a file within the output directory called: Statistical_summary.txt  
 
 PCoA plots with 1 SD data ellipses for axes 1-3 and a set of boxplots are output to a single pdf file called: Permdisp_plots.pdf  
 
