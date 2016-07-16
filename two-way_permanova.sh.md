@@ -18,4 +18,4 @@ Requires that vegan library be available in your R installation and datamash and
 
 **Output:**  
 
-File in execution location called "2way_permanova_Treatment1_by_Treatment2.txt"  
+    ./2way_permanova_Treatment1_by_Treatment2.txt  
