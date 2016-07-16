@@ -8,7 +8,15 @@
         <factor1> and <factor2> are the metadata categories you wish to test  
             -- factors must be spelled EXACTLY correctly or script will exit  
 
-This script takes a QIIME mapping file and a corresponding distance matrix file output from QIIME (output from beta_diversity.py), plus two supplied factors from the mapping file and runs two-way permanova with the adonis function in the vegan package in R. Output is a file called "2way_permanova_f1_by_f2.txt where f1 and f2 are the factors you supply. If you misspell a factor, the script will let you know and exit.  
+This script takes a QIIME mapping file and a corresponding distance matrix file output from QIIME (output from beta_diversity.py), plus two supplied factors from the mapping file and runs two-way permanova with the adonis function in the vegan package in R. It subsequently uses the betadisper function to test for homogeneity of multivairate dispersion. If you misspell a factor, the script will let you know and exit. All output will go to a directory called:  
+
+    "2way_permanova_f1_by_f2"  
+
+where f1 and f2 are the factors you supply.  
+
+All statistical output will go to a file within the output directory called: Statistical_summary.txt  
+
+PCoA plots with 1 SD data ellipses for axes 1-3 and a set of boxplots are output to a single pdf file called: Permdisp_plots.pdf  
 
 Requires that vegan library be available in your R installation.  
 
@@ -18,4 +26,5 @@ Requires that vegan library be available in your R installation.
 
 **Output:**  
 
-    ./2way_permanova_Treatment1_by_Treatment2.txt  
+    ./2way_permanova_Treatment1_by_Treatment2/Statistical_summary.txt  
+    ./2way_permanova_Treatment1_by_Treatment2/Permdisp_plots.txt  
