@@ -25,6 +25,7 @@
 [fastq_length_histogram.sh](https://github.com/alk224/akutils-v1.2/wiki/fastq_length_histogram.sh)  
 [filter_fasta_by_length.sh](https://github.com/alk224/akutils-v1.2/wiki/filter_fasta_by_length.sh)  
 [filter_fastq_by_length.sh](https://github.com/alk224/akutils-v1.2/wiki/filter_fastq_by_length.sh)  
+[indicator_species.sh](https://github.com/alk224/akutils-v1.2/wiki/indicator_species.sh)  
 [ITSx_parallel.sh](https://github.com/alk224/akutils-v1.2/wiki/ITSx_parallel.sh)  
 [mapcats.sh](https://github.com/alk224/akutils-v1.2/wiki/mapcats.sh)  
 [preprocess_otus_for_ghost-tree.sh](https://github.com/alk224/akutils-v1.2/wiki/preprocess_otus_for_ghost-tree.sh)  
