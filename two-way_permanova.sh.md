@@ -14,7 +14,7 @@ This script takes a QIIME mapping file and a corresponding distance matrix file 
 
 where f1 and f2 are the factors you supply.  
 
-Statistical output and PCoA plots with 1 SD data ellipses for axes 1-3 and a set of boxplots will go to files within the output directory. 
+The output directory will contain statistics, PCoA plots with 1 SD data ellipses for axes 1-3, and a set of boxplots. A distance matrix and a map file that have been transformed for easy import into R to run your own analyses are also provided, along with instructions to recreate the output of this script.  
 
 Requires that vegan library be available in your R installation.  
 
