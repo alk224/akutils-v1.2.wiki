@@ -10,7 +10,7 @@
 
 This script takes a QIIME mapping file and a corresponding distance matrix file output from QIIME (output from beta_diversity.py), plus two supplied factors from the mapping file and runs two-way permanova with the adonis function in the vegan package in R. Output is a file called "2way_permanova_f1_by_f2.txt where f1 and f2 are the factors you supply. If you misspell a factor, the script will let you know and exit.  
 
-Requires that vegan library be available in your R installation and datamash and biom commands in your PATH.  
+Requires that vegan library be available in your R installation.  
 
 **Example:**  
 
