@@ -2,12 +2,13 @@
 
 **Usage:**  
 
-    indicator_species.sh <mapping_file> <OTU_table> <factor>  
+    indicator_species.sh <mapping_file> <OTU_table> <factor>  <permutations>  
 
         <mapping_file> is QIIME-formatted sample mapping file  
         <OTU_table> is a .biom-formatted OTU table from QIIME (make_otu_table.py)  
         <factor> is a metadata category with levels you wish to test  
             -- factor must be spelled EXACTLY correctly or script will exit  
+        <permutations> is an integer value (e.g., 99, 999, 9999)  
 
 This script takes a QIIME mapping file and a corresponding OTU table (.biom-formatted) output from QIIME (output from make_otu_table.py), plus one supplied factor from the mapping file and runs indicator species analysis with the multipatt function in the indicspecies package in R. The .biom file may be a table of OTUs, or one that has been summarized according to some taxonomic level. For brevity, taxa-summarized tables will report only the deepest taxonomic assignment rather than entire taxonomic strings. If you misspell a factor, the script will let you know and exit. All output will go to a directory called:  
 
@@ -21,7 +22,7 @@ Requires that indicspecies library be available in your R installation.
 
 **Example:**  
 
-    indicator_species.sh map.txt OTU_table.biom Treatment  
+    indicator_species.sh map.txt OTU_table.biom Treatment 9999  
 
 **Output:**  
 
