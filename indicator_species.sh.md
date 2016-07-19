@@ -1,8 +1,8 @@
 ### indicator_species.sh - Indicator species analysis of QIIME data  
 
-**Usage:**  
+**Usage (order is important!!):**  
 
-    indicator_species.sh <mapping_file> <OTU_table> <factor>  <permutations>  
+    indicator_species.sh <mapping_file> <OTU_table> <factor> <permutations>  
 
         <mapping_file> is QIIME-formatted sample mapping file  
         <OTU_table> is a .biom-formatted OTU table from QIIME (make_otu_table.py)  
