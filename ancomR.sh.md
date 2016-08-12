@@ -8,7 +8,7 @@
 		<mapping_file> is QIIME-formatted sample mapping file  
 		<factor> is the metadata category you wish to test  
 		<alpha> is your chosen significance level (decimal from 0-1)  
-                <cores> is number of CPU threads to use
+                <cores> is number of CPU threads to use  
 
 This script takes a biom-formatted OTU table, a QIIME-formatted mapping file, and a factor listed in the mapping file and performs tests of differential abundance across all OTUs. You should supply your desired significance level (alpha). The test is conducted without multiple correction as well as with FDR correction under strict or relaxed control. This script requires that you have ANCOM installed within your R framework, as well as the datamash utility and the biom command available in your shell environment.  
 
