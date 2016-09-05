@@ -23,6 +23,7 @@ See the README file which has detailed documentation: [akutils-v1.2 README](http
  4) Run the [akutils_ubuntu_installation script](https://github.com/alk224/akutils_ubuntu_installer) and follow instructions there.  
 
 **Useful links:**  
+[akutils test data](https://github.com/alk224/QIIME_test_data_16S)  
 [QIIME](http://qiime.org/)  
 [Phyloseq](https://joey711.github.io/phyloseq/)  
 [Vsearch](https://github.com/torognes/vsearch)  
