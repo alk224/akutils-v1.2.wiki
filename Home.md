@@ -38,6 +38,6 @@ See the README file which has detailed documentation: [akutils-v1.2 README](http
 
 **Citing akutils:**  
 
-Lela Andrews. (2016). akutils-v1.2: Facilitating analyses of microbial communities through QIIME. Zenodo. 10.5281/zenodo.56764
+Lela V. Andrews. (2018). akutils-v1.2.4: Facilitating analyses of microbial communities through QIIME. Zenodo. 10.5281/zenodo.1205079
 
-[![DOI](https://zenodo.org/badge/doi/10.5281/zenodo.56764.svg)](http://dx.doi.org/10.5281/zenodo.56764)  
+[![DOI](https://zenodo.org/badge/28751221.svg)](https://zenodo.org/badge/latestdoi/28751221)  
