@@ -4,7 +4,7 @@
 
     fastq_data.sh <fastq_file>
 
-<fastq_file> is a fastq file to be analyzed
+Where <fastq_file> is a fastq file to be analyzed
 
 This script takes a fastq file as input and produces a pdf file containing a
 brief summary of the data and accompanying plots which can be used to assess
