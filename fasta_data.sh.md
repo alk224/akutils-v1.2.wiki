@@ -16,8 +16,6 @@ Output will be named:
 
     fastq_data_results-<fastq_file>.pdf  
 
-Requires that seqTools library be available in your R installation.
-
 Example:  
 
     fastq_data.sh read1.fastq  
