@@ -8,16 +8,22 @@
 
 This script takes a fastq file as input and produces a pdf file containing a
 brief summary of the data and accompanying plots which can be used to assess
-sequence quality. This is achieved using the seqTools package in R.
+sequence quality. This is achieved using the seqTools package in R.  
 
-Input fastq file must have .fq or .fastq extension.
+Input fastq file must have .fq or .fastq extension.  
 
-Output will be named "fastq_data_results-<fastq_file>.pdf".
+Output will be named:  
+
+    fastq_data_results-<fastq_file>.pdf  
 
 Requires that seqTools library be available in your R installation.
 
-Example:
-	fastq_data.sh read1.fastq
+Example:  
 
-Output:
-	fastq_data_results-read1.fastq.pdf
+    fastq_data.sh read1.fastq  
+
+Output:  
+
+    fastq_data_results-read1.fastq.pdf  
+
+This script requires that seqTools library be available in your R installation.
