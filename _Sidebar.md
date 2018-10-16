@@ -21,7 +21,7 @@
 [biomtotxt.sh](https://github.com/alk224/akutils-v1.2/wiki/biomtotxt.sh)  
 [concatenate_fastqs.sh](https://github.com/alk224/akutils-v1.2/wiki/concatenate_fastqs.sh)  
 [convert_table_for_ancomR.sh](https://github.com/alk224/akutils-v1.2/wiki/convert_table_for_ancomR.sh)  
-[fasta_data.sh](https://github.com/alk224/akutils-v1.2/wiki/fasta_data.sh)  
+[fastq_data.sh](https://github.com/alk224/akutils-v1.2/wiki/fasta_data.sh)  
 [fasta_length_histogram.sh](https://github.com/alk224/akutils-v1.2/wiki/fasta_length_histogram.sh)  
 [fastq_length_histogram.sh](https://github.com/alk224/akutils-v1.2/wiki/fastq_length_histogram.sh)  
 [filter_fasta_by_length.sh](https://github.com/alk224/akutils-v1.2/wiki/filter_fasta_by_length.sh)  
